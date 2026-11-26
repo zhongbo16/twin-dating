@@ -1,0 +1,189 @@
+[
+ {
+  "id": "d01",
+  "a": "tr_amara",
+  "b": "tr_felix",
+  "messages": [
+   "Hi Felix! Chess on your profile caught my eye. Are you a slow, careful player or more of a gambler?",
+   "Slow and careful, which probably says a lot about me. I also bake, the same rye loaf every week. Do you get out hiking much?",
+   "Same loaf every week is kind of charming. I develop my own film in a closet I turned into a darkroom. Do you open up fast with new people, or slowly?",
+   "It takes me a while, honestly. I'm quiet at first and ask a lot of questions later. How about you?",
+   "Somewhere in between for me. Depends on the person. My weeks are steady, about 40 hours, so early trails and late brunch on weekends.",
+   "Early trails sounds like a good reason to sleep less. I'm at about 45 hours, pretty steady, with baking whenever I can. What matters most to you in a relationship?",
+   "Honesty first. Then someone up for a bit of adventure who can make me laugh. And you?",
+   "Kindness, stability, and curiosity. I like that you put honesty first.",
+   "Want to do a short walk at Hillcrest Botanical Garden, Thursday at 6:30? Easy and low-key.",
+   "That sounds nice. Let me check my week and get back to you."
+  ]
+ },
+ {
+  "id": "d02",
+  "a": "tr_jonah",
+  "b": "tr_amara",
+  "messages": [
+   "hi amara. saw hiking on your profile. early starts or slow afternoons",
+   "Early starts, always. I usually bring a film camera too. Do you get out on the water much?",
+   "film's a good excuse to slow down. i fix old radios and give them away once they work. are you quick to open up with people or does it take a bit",
+   "Somewhere in the middle. I'm chatty, but the real stuff takes a little longer. You?",
+   "a bit slow, honestly. weeks are busy, about 50 hours, so weekends are for the boat",
+   "50 is a lot. Mine's steady, around 40, which leaves room for trails. What matters most to you in a relationship?",
+   "loyalty. growing together. and someone who laughs at my radio stories. you",
+   "Honesty, a bit of adventure, and humor. Laughing at radio stories counts, I think.",
+   "short walk at hillcrest botanical garden, thursday 6:30? no pressure",
+   "That sounds nice. Let me look at my week and I'll let you know."
+  ]
+ },
+ {
+  "id": "d03",
+  "a": "tr_amara",
+  "b": "tr_kenji",
+  "messages": [
+   "Hi Kenji! Camping on your profile made me curious. Tent person or cabin person?",
+   "tent. cabins feel like cheating. i also do woodworking. you hike a lot?",
+   "Ha, fair. I hike most weekends and develop my own film in a closet darkroom after. Are you quick to open up with new people, or slower?",
+   "slower. takes me a while. you",
+   "In between, I'd say. My weeks are steady, about 40 hours, so weekends stay free for trails.",
+   "same, about 40. steady. what matters most to you with someone",
+   "Honesty, then adventure, then someone who makes me laugh. You?",
+   "family, loyalty, kindness. and we don't share many hobbies, so lots to show each other",
+   "I like that. Short walk at Hillcrest Botanical Garden, Thursday at 6:30? Nothing big.",
+   "maybe. i'll check my week and let you know"
+  ]
+ },
+ {
+  "id": "d04",
+  "a": "tr_mateo",
+  "b": "tr_amara",
+  "messages": [
+   "hi. saw hiking on your profile. favorite trail, or always a new one",
+   "New ones mostly, early in the morning. Then brunch, which is the real reward. What do you like cooking?",
+   "brunch is a good reward. i keep a notebook of every dish that went wrong and why. do you open up fast or take a while",
+   "Depends on the person. I'm friendly right away, but the real stuff comes a bit later. You?",
+   "slow, honestly. kitchen weeks run about 48 hours, steady though",
+   "48 in a kitchen sounds tiring. I'm around 40, pretty steady. What matters most to you in a relationship?",
+   "loyalty. humor. family. you",
+   "Honesty, adventure, humor. We don't overlap much on hobbies, which means more to show each other.",
+   "fair. short walk at hillcrest botanical garden, thursday 6:30?",
+   "That sounds nice! Let me look at my week first."
+  ]
+ },
+ {
+  "id": "d05",
+  "a": "tr_amara",
+  "b": "tr_theo",
+  "messages": [
+   "Hi Theo! Saw cycling on your profile. Do you ride for fun or to get places?",
+   "Both, but the slow Sunday rides are my favorite. I also love old maps, which is as nerdy as it sounds. Do you hike a lot?",
+   "Nerdy is good. I turned a closet into a darkroom to develop my own film. Do you open up fast with new people, or take a while?",
+   "Somewhere in between. I warm up once I'm comfortable. You?",
+   "Same, in between. My weeks are steady, about 40 hours, so I get my mornings outside.",
+   "That sounds nice. Mine are busier, about 55 hours, so Sundays matter a lot. What matters most to you in a relationship?",
+   "Honesty, a little adventure, and humor. What about you?",
+   "Curiosity, stability, honesty. And our weeks look pretty different, which is worth knowing early.",
+   "Agreed. A short walk at Hillcrest Botanical Garden, Thursday at 6:30? Low-key, after work.",
+   "That could be really nice. Let me check my week. I'd like to talk about how different our weeks are in person."
+  ]
+ },
+ {
+  "id": "d06",
+  "a": "tr_felix",
+  "b": "tr_clara",
+  "messages": [
+   "Hi Clara. I saw you paint. What do you like painting most?",
+   "Mostly the view from my window. I paint it every season, same frame. Tea and yoga are my other calm things. Do you bake often?",
+   "Same frame every season, I really like that. I bake the same rye loaf every week and write down what changed. Do you open up quickly with new people, or does it take time?",
+   "It takes me time, honestly. I'm a little shy at first. And you?",
+   "Same here. I'm quiet at first and ask a lot of questions later. My weeks are steady, about 45 hours.",
+   "Questions later sounds good to me. I work about 36 hours, so my weeks feel calm. What matters most to you in a relationship?",
+   "Kindness, stability, and curiosity. What matters most to you?",
+   "Kindness, growth, honesty. And to be honest, I'm hoping for friendship first, which I think is different from you.",
+   "Thank you for saying that. Would you want to browse together at Second Chapter Bookstore, Thursday at 6:30? No pressure.",
+   "That sounds nice. Let me check my week. I'd like to talk about what we're each hoping for in person."
+  ]
+ },
+ {
+  "id": "d07",
+  "a": "tr_clara",
+  "b": "tr_jonah",
+  "messages": [
+   "Hi Jonah. I saw you sail. What do you like most about being out on the water?",
+   "quiet, mostly. no signal. i cook a lot too. what do you paint",
+   "No signal sounds peaceful. I paint the view from my window every season, always the same frame. Do you open up quickly with new people, or slowly?",
+   "slowly. takes me a while. you",
+   "Slowly too. My weeks are calm, about 36 hours of teaching, with yoga in between.",
+   "calm sounds nice. mine's about 50, busy. what matters most to you in a relationship",
+   "Kindness, growth, and honesty. What matters most to you?",
+   "loyalty, growth, humor. our weeks are pretty different though. worth saying",
+   "I'm glad you said it. Coffee at Paper Lantern Tea House, Thursday at 6:30? Just something small.",
+   "could be good. let me check my week. how different our weeks are is a better talk in person"
+  ]
+ },
+ {
+  "id": "d08",
+  "a": "tr_mateo",
+  "b": "tr_clara",
+  "messages": [
+   "hi clara. saw you paint. what do you paint mostly",
+   "Mostly the view from my window, through the seasons. I'm also very into tea. What do you cook when it's just for you?",
+   "depends on the day. i keep a notebook of every dish that went wrong and why. you open up fast with people or slow",
+   "Slowly, I think. I'm a little shy at first. And you?",
+   "slow too. about 48 hours a week in the kitchen, so i don't rush much",
+   "That makes sense. I teach about 36 hours a week, so my evenings are quiet. What matters most to you in a relationship?",
+   "loyalty, humor, family. what about you",
+   "Kindness, growth, honesty. I should say I'm hoping for friendship first, which might be different from what you want.",
+   "good to know. coffee at quiet corner coffee, thursday 6:30? easy",
+   "I'd like that. Let me check my week first, and I'd like to talk about what we're each hoping for in person."
+  ]
+ },
+ {
+  "id": "d09",
+  "a": "tr_clara",
+  "b": "tr_rowan",
+  "messages": [
+   "Hi Rowan. I saw you climb. How did you get into it?",
+   "needed something that wasn't a screen. i also bake. what do you paint",
+   "That makes sense. I paint the view from my window each season, same frame every time. Are you quick to open up with new people, or slower?",
+   "in between. depends who's asking. you",
+   "A bit slow, honestly. My weeks are calm, about 36 hours, with yoga in the evenings.",
+   "calm is good. mine's about 44, steady. what matters most to you in a relationship",
+   "Kindness, growth, and honesty. What matters to you?",
+   "honesty, curiosity, independence. also i'm hoping for long term, which might not match yours",
+   "Thank you for being clear. A short walk at Riverside Walk, Thursday at 6:30? Nothing more than that.",
+   "maybe. let me check my week. and i'd rather talk about what we're each hoping for in person"
+  ]
+ },
+ {
+  "id": "d10",
+  "a": "tr_sol",
+  "b": "tr_clara",
+  "messages": [
+   "hi. saw you paint. what do you paint",
+   "The view from my window, every season. I also love yoga. What are you reading right now?",
+   "same view every season is a good idea. i hide handwritten recommendations inside used books at work. do you open up fast or slow",
+   "Slowly. I like to listen first. You?",
+   "slow too. about 35 hours at the bookstore, quiet otherwise",
+   "That sounds peaceful. I'm about 36 hours, teaching. What matters most to you in a relationship?",
+   "kindness. curiosity. honesty. you",
+   "Kindness, growth, and honesty. I like that we both said kindness first.",
+   "browse together at second chapter bookstore, thursday 6:30? quiet, no pressure",
+   "That sounds nice. Let me check my week and I'll let you know."
+  ]
+ },
+ {
+  "id": "d11",
+  "a": "tr_clara",
+  "b": "tr_theo",
+  "messages": [
+   "Hi Theo. I saw you cycle. Is it more for getting around or for slow rides?",
+   "Slow Sunday rides, mostly. I also love old maps and jazz. What do you paint?",
+   "Old maps sound wonderful. I paint the same window view every season. Do you open up fast with new people, or take your time?",
+   "In between, I think. I'm friendly early, and the deeper stuff takes longer. How about you?",
+   "I'm a bit slow to open up. My weeks are calm, around 36 hours.",
+   "Calm sounds good. Mine are about 55 hours, so it gets busy. What matters most to you in a relationship?",
+   "Kindness, growth, and honesty. What about you?",
+   "Curiosity, stability, honesty. Our weeks are pretty different, though, and I'd rather say that early.",
+   "I appreciate that. Coffee at Quiet Corner Coffee, Thursday at 6:30? Just an easy hour.",
+   "That sounds really nice. Let me check my week, and I'd like to talk about how different our weeks are in person."
+  ]
+ }
+]

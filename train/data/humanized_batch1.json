@@ -1,0 +1,121 @@
+[
+ {
+  "id": "c01",
+  "a": "tr_ezra",
+  "b": "tr_sol",
+  "messages": [
+   "Hi Sol! Saw sci-fi novels on your profile. What got you into them? I'm always looking for a good recommendation.",
+   "they're my favorite way to be somewhere else for a while. i'm a bookseller, so recommendations are kind of my job. you climb, right?",
+   "Yep, bouldering is my reset button. I'm also slowly perfecting one ramen recipe, and yes, there's a spreadsheet. Are you someone who opens up fast, or does it take a bit?",
+   "a spreadsheet for ramen is the most trustworthy thing i've heard all week. i take a while to open up. how about you",
+   "Somewhere in between. I'm easy to talk to, but the deeper stuff takes a little time. My week is a bit of a moving target, honestly.",
+   "a moving target sounds tiring. mine's steady, about 35 hours at the bookstore, then crosswords. what matters most to you with someone",
+   "Growth and loyalty, mostly. And someone who laughs at my failed ramen batches. What matters to you?",
+   "kindness and honesty, and a little curiosity. full honesty, i'm looking for friendship first and seeing what grows. hope that's okay",
+   "That's more than okay, no rush on my end. Coffee at Quiet Corner Coffee, Thursday at 6:30? Easy to keep it short if it's been a long day.",
+   "could work. let me check my week. what we're each hoping for feels like an in-person talk"
+  ]
+ },
+ {
+  "id": "c02",
+  "a": "tr_sol",
+  "b": "tr_ezra",
+  "messages": [
+   "hi ezra. bouldering, huh. is that the kind where you fall a lot on purpose",
+   "Ha, falling is about half of it! It's how I reset. I also love cooking classes. What do you get up to on a free afternoon?",
+   "free afternoons are for birdwatching or a crossword. at work i hide handwritten recommendations in used books. are you quick to open up or slower",
+   "I'd say in between. I'm friendly right away, but the real stuff takes a little time. What about you?",
+   "slower. i need a few conversations before i stop being polite. my week is steady, around 35 hours at the shop",
+   "Steady sounds nice. Mine depends on the week, honestly, but I always make time to climb. What matters most to you in a relationship?",
+   "kindness, honesty, and someone curious about things. you",
+   "Growth and loyalty for me, and a lot of laughing. I'm hoping for something long-term eventually. Is that where you are too, or more friends first?",
+   "friends first for me, then we'll see. no pressure either way. coffee at quiet corner coffee, thursday at 6:30?",
+   "Friends first works for me. Thursday might work, let me check my week. I'd like to talk about what we're each hoping for in person."
+  ]
+ },
+ {
+  "id": "c03",
+  "a": "tr_ezra",
+  "b": "tr_sol",
+  "messages": [
+   "Hey Sol, I'm Ezra. Sci-fi reader, I see. What kind of story always gets you?",
+   "anything where the world is strange but the people are kind. i'm a bookseller, so i get to push that on everyone. you do cooking classes?",
+   "I do! I'm also on a long quest to perfect one ramen recipe. There's a spreadsheet. Are you slow to open up, or the opposite?",
+   "slow. very slow. but i get easier after a few coffees. what about you",
+   "In between, I think. Easy to talk to, slower with the deeper stuff. My week is honestly a bit unpredictable.",
+   "unpredictable would stress me out. i'm on a steady 35 hours, then birdwatching if the weather's good. what matters most to you in a relationship",
+   "Loyalty and growth. And humor, because life's too long to be serious the whole way. What about you?",
+   "kindness, honesty, curiosity. and to be upfront, i'm looking for friendship first. if that's different for you, that's okay to say",
+   "I appreciate you saying that. I'm hoping for something long-term down the road, but friends first is a good way in. Coffee at Quiet Corner Coffee, Thursday at 6:30?",
+   "maybe. let me look at my week. i'd rather talk about what we're each hoping for in person anyway"
+  ]
+ },
+ {
+  "id": "c04",
+  "a": "tr_hana",
+  "b": "tr_kenji",
+  "messages": [
+   "Hi Kenji. I noticed camping on your profile. Are you the type who plans every detail, or do you just head out and see?",
+   "mostly just head out. a tent, a fishing rod, done. i do a lot of woodworking too. you run trails, right",
+   "I do, and I make pottery. Every Sunday I throw one bowl and only keep the lopsided ones. Are you someone who opens up quickly, or do you take your time?",
+   "keeping the lopsided ones is the right call. i take my time. good with my hands, slower with words. you?",
+   "I'm a little slow too, honestly. I listen a lot before I share much. My week is fairly steady, about 42 hours of work.",
+   "about 40 for me, and my evenings go to woodworking. steady suits me. what matters most to you in a relationship",
+   "Kindness and honesty, and someone who keeps growing. What matters most to you?",
+   "family, loyalty, kindness. we don't share many hobbies, but that just means more to show each other",
+   "I like that way of seeing it. Would you want to get coffee at Paper Lantern Tea House on Thursday at 6:30? Something short and easy.",
+   "sounds good. let me look at my week. i'll try to say more than three words at a time"
+  ]
+ },
+ {
+  "id": "c05",
+  "a": "tr_kenji",
+  "b": "tr_hana",
+  "messages": [
+   "hi hana. pottery caught my eye. what do you like making most",
+   "Bowls, mostly. Every Sunday I make one and keep only the lopsided ones. I also love trail running. What draws you to woodworking?",
+   "lopsided has more character. i build birdhouses for the neighbors and won't take money for them. are you quick to open up or slower",
+   "That's a lovely thing to do. I'm on the slower side. I like to listen first and share once I trust someone. How about you?",
+   "same, a bit slow. my week's steady, around 40 hours, then fishing when i can",
+   "Steady sounds good to me. Mine is about 42 hours, and tea is how I unwind. What matters most to you in a relationship?",
+   "family, loyalty, kindness. you",
+   "Kindness and honesty matter most to me, and growing together. We don't have many hobbies in common, but I'd honestly like to learn about yours.",
+   "i'd like that. coffee at paper lantern tea house, thursday at 6:30? no pressure",
+   "That sounds nice. Let me look at my week first. I'm glad you said hello."
+  ]
+ },
+ {
+  "id": "c06",
+  "a": "tr_hana",
+  "b": "tr_kenji",
+  "messages": [
+   "Hi Kenji, I hope your week is going well. Camping caught my eye. What do you love most about it?",
+   "the quiet. no phone, just a fire and maybe a fish. you're into tea, right",
+   "I am, very much. And pottery: I throw one bowl every Sunday and keep only the lopsided ones. When you meet someone new, do you open up quickly?",
+   "not quickly. i think before i talk, then it gets easier. how about you",
+   "Similar. I listen more than I talk at first, which suits my job. My week is pretty full, about 42 hours.",
+   "makes sense for a speech therapist. i do about 40 hours, then woodworking. what matters most to you in a relationship",
+   "Kindness and honesty first. And growth, I want us both to keep learning. What about you?",
+   "family and loyalty. kindness too. we don't overlap much on hobbies, so you'll have to teach me about tea",
+   "Gladly. Would coffee at Paper Lantern Tea House work, Thursday at 6:30? We can keep it short.",
+   "could work. let me check my week"
+  ]
+ },
+ {
+  "id": "c07",
+  "a": "tr_hana",
+  "b": "tr_mateo",
+  "messages": [
+   "Hi Mateo. I saw you love farmers markets. Are you there for the food, or for wandering around?",
+   "both, but mostly the produce. occupational hazard, i'm a sous chef. i also collect vinyl. you do pottery?",
+   "I do. Every Sunday I throw one bowl and keep only the lopsided ones. Are you someone who opens up quickly, or slowly?",
+   "slowly. quiet in the kitchen, louder about food. what about you",
+   "Slowly too, I think. I like to listen before I share. My week is steady, around 42 hours of work.",
+   "listening first is underrated. i'm at about 48 hours, mostly in the kitchen. what matters most to you in a relationship",
+   "Kindness and honesty, and both of us still growing. What matters most to you?",
+   "loyalty, humor, family. our hobbies barely overlap, which i don't mind. i'll bring the food opinions",
+   "I'd like that. Coffee at Quiet Corner Coffee, Thursday at 6:30? Just an easy hour.",
+   "could work. let me check my week. i'll try not to critique the pastries"
+  ]
+ }
+]

@@ -1,0 +1,2390 @@
+{
+ "tag": "base",
+ "model": "llama3.2:3b",
+ "twin_model": "llama3.2:3b",
+ "when": "2026-11-25 12:36",
+ "judge": null,
+ "parse": {
+  "accuracy": 1.0,
+  "n": 29,
+  "via_model": 2,
+  "rows": [
+   {
+    "key": "name_age",
+    "text": "I'm Alex, 29",
+    "want": {
+     "name": "Alex",
+     "age": 29
+    },
+    "got": {
+     "name": "Alex",
+     "age": 29
+    },
+    "via": "rules",
+    "ok": true
+   },
+   {
+    "key": "name_age",
+    "text": "hey! jamie here, 31 years old",
+    "want": {
+     "name": "Jamie",
+     "age": 31
+    },
+    "got": {
+     "name": "Jamie",
+     "age": 31
+    },
+    "via": "rules",
+    "ok": true
+   },
+   {
+    "key": "name_age",
+    "text": "我叫小明，28岁",
+    "want": {
+     "age": 28
+    },
+    "got": {
+     "name": "小明",
+     "age": 28
+    },
+    "via": "rules",
+    "ok": true
+   },
+   {
+    "key": "name_age",
+    "text": "call me Bo. 24",
+    "want": {
+     "name": "Bo",
+     "age": 24
+    },
+    "got": {
+     "name": "Bo",
+     "age": 24
+    },
+    "via": "rules",
+    "ok": true
+   },
+   {
+    "key": "gender",
+    "text": "I'm a woman looking for men",
+    "want": {
+     "gender": "woman",
+     "seeking": [
+      "man"
+     ]
+    },
+    "got": {
+     "gender": "woman",
+     "seeking": [
+      "man"
+     ]
+    },
+    "via": "rules",
+    "ok": true
+   },
+   {
+    "key": "gender",
+    "text": "guy, into guys",
+    "want": {
+     "gender": "man",
+     "seeking": [
+      "man"
+     ]
+    },
+    "got": {
+     "gender": "man",
+     "seeking": [
+      "man"
+     ]
+    },
+    "via": "rules",
+    "ok": true
+   },
+   {
+    "key": "gender",
+    "text": "nonbinary, open to anyone",
+    "want": {
+     "gender": "nonbinary"
+    },
+    "got": {
+     "gender": "nonbinary",
+     "seeking": [
+      "nonbinary",
+      "man",
+      "woman",
+      "nonbinary",
+      "man",
+      "woman",
+      "nonbinary",
+      "man",
+      "woman",
+      "nonbinary",
+      "man",
+      "woman"
+     ]
+    },
+    "via": "model",
+    "ok": true
+   },
+   {
+    "key": "gender",
+    "text": "Man · into women",
+    "want": {
+     "gender": "man",
+     "seeking": [
+      "woman"
+     ]
+    },
+    "got": {
+     "gender": "man",
+     "seeking": [
+      "woman"
+     ]
+    },
+    "via": "rules",
+    "ok": true
+   },
+   {
+    "key": "location",
+    "text": "I live near the river",
+    "want": {
+     "location": "Riverside"
+    },
+    "got": {
+     "location": "Riverside"
+    },
+    "via": "rules",
+    "ok": true
+   },
+   {
+    "key": "location",
+    "text": "downtown",
+    "want": {
+     "location": "Downtown"
+    },
+    "got": {
+     "location": "Downtown"
+    },
+    "via": "rules",
+    "ok": true
+   },
+   {
+    "key": "location",
+    "text": "close to the university campus",
+    "want": {
+     "location": "University"
+    },
+    "got": {
+     "location": "University"
+    },
+    "via": "rules",
+    "ok": true
+   },
+   {
+    "key": "max_distance",
+    "text": "maybe 5 miles",
+    "want": {
+     "max_distance": 5
+    },
+    "got": {
+     "max_distance": 5
+    },
+    "via": "rules",
+    "ok": true
+   },
+   {
+    "key": "max_distance",
+    "text": "10km",
+    "want": {
+     "max_distance": 6
+    },
+    "got": {
+     "max_distance": 6
+    },
+    "via": "rules",
+    "ok": true
+   },
+   {
+    "key": "max_distance",
+    "text": "walking distance",
+    "want": {
+     "max_distance": 2
+    },
+    "got": {
+     "max_distance": 2
+    },
+    "via": "rules",
+    "ok": true
+   },
+   {
+    "key": "age_range",
+    "text": "28 to 35",
+    "want": {
+     "age_min": 28,
+     "age_max": 35
+    },
+    "got": {
+     "age_min": 28,
+     "age_max": 35
+    },
+    "via": "rules",
+    "ok": true
+   },
+   {
+    "key": "age_range",
+    "text": "around 30",
+    "want": {
+     "age_min": 27,
+     "age_max": 33
+    },
+    "got": {
+     "age_min": 27,
+     "age_max": 33
+    },
+    "via": "rules",
+    "ok": true
+   },
+   {
+    "key": "my_pace",
+    "text": "honestly I take a while to open up",
+    "want": {
+     "my_pace": 1
+    },
+    "got": {
+     "my_pace": 1
+    },
+    "via": "rules",
+    "ok": true
+   },
+   {
+    "key": "my_pace",
+    "text": "pretty outgoing",
+    "want": {
+     "my_pace": 4
+    },
+    "got": {
+     "my_pace": 4
+    },
+    "via": "rules",
+    "ok": true
+   },
+   {
+    "key": "my_pace",
+    "text": "depends on the person",
+    "want": {
+     "my_pace": 3
+    },
+    "got": {
+     "my_pace": 3
+    },
+    "via": "rules",
+    "ok": true
+   },
+   {
+    "key": "partner_pace",
+    "text": "someone a bit slow too",
+    "want": {
+     "partner_pace": 2
+    },
+    "got": {
+     "partner_pace": 2
+    },
+    "via": "rules",
+    "ok": true
+   },
+   {
+    "key": "work",
+    "text": "about 45 hours, kind of busy",
+    "want": {
+     "work_hours": 45
+    },
+    "got": {
+     "work_hours": 45,
+     "fast_paced": true
+    },
+    "via": "rules",
+    "ok": true
+   },
+   {
+    "key": "work",
+    "text": "part time",
+    "want": {
+     "work_hours": 25
+    },
+    "got": {
+     "work_hours": 25,
+     "fast_paced": false
+    },
+    "via": "rules",
+    "ok": true
+   },
+   {
+    "key": "interests",
+    "text": "coffee shops, reading and yoga",
+    "want": {
+     "interests": [
+      "coffee shops",
+      "reading",
+      "yoga"
+     ]
+    },
+    "got": {
+     "interests": [
+      "coffee shops",
+      "reading",
+      "yoga"
+     ]
+    },
+    "via": "rules",
+    "ok": true
+   },
+   {
+    "key": "values",
+    "text": "honesty and a good laugh",
+    "want": {
+     "values": [
+      "honesty",
+      "humor"
+     ]
+    },
+    "got": {
+     "values": [
+      "honesty",
+      "humor"
+     ]
+    },
+    "via": "rules",
+    "ok": true
+   },
+   {
+    "key": "values",
+    "text": "家庭和忠诚",
+    "want": {
+     "values": [
+      "family",
+      "loyalty"
+     ]
+    },
+    "got": {
+     "values": [
+      "loyalty",
+      "family"
+     ]
+    },
+    "via": "rules",
+    "ok": true
+   },
+   {
+    "key": "goal",
+    "text": "something long term",
+    "want": {
+     "goal": "long_term"
+    },
+    "got": {
+     "goal": "long_term"
+    },
+    "via": "rules",
+    "ok": true
+   },
+   {
+    "key": "goal",
+    "text": "just seeing where it goes",
+    "want": {
+     "goal": "see"
+    },
+    "got": {
+     "goal": "see"
+    },
+    "via": "model",
+    "ok": true
+   },
+   {
+    "key": "first_meet",
+    "text": "a walk or coffee",
+    "want": {
+     "first_meet": [
+      "coffee",
+      "walk"
+     ]
+    },
+    "got": {
+     "first_meet": [
+      "coffee",
+      "walk"
+     ]
+    },
+    "via": "rules",
+    "ok": true
+   },
+   {
+    "key": "style",
+    "text": "short and dry",
+    "want": {
+     "style": "dry"
+    },
+    "got": {
+     "style": "dry"
+    },
+    "via": "rules",
+    "ok": true
+   }
+  ]
+ },
+ "prefs": {
+  "accuracy": 1.0,
+  "n": 9,
+  "rows": [
+   {
+    "text": "Actually I'm okay with up to 10 miles",
+    "want": {
+     "max_distance": 10
+    },
+    "got": {
+     "max_distance": 10
+    },
+    "ok": true
+   },
+   {
+    "text": "can you show me people aged 30 to 40",
+    "want": {
+     "age_min": 30,
+     "age_max": 40
+    },
+    "got": {
+     "age_min": 30,
+     "age_max": 40
+    },
+    "ok": true
+   },
+   {
+    "text": "just 1 suggestion a day please",
+    "want": {
+     "daily_count": 1
+    },
+    "got": {
+     "daily_count": 1
+    },
+    "ok": true
+   },
+   {
+    "text": "I moved to Old Town",
+    "want": {
+     "location": "Old Town"
+    },
+    "got": {
+     "location": "Old Town"
+    },
+    "ok": true
+   },
+   {
+    "text": "I'd prefer someone more outgoing",
+    "want": {
+     "partner_pace": ">=4"
+    },
+    "got": {
+     "partner_pace": 4
+    },
+    "ok": true
+   },
+   {
+    "text": "Why did you pick Sam?",
+    "want": {},
+    "got": {},
+    "ok": true
+   },
+   {
+    "text": "I'm feeling nervous about Saturday",
+    "want": {},
+    "got": {},
+    "ok": true
+   },
+   {
+    "text": "我可以接受25到35岁",
+    "want": {
+     "age_min": 25,
+     "age_max": 35
+    },
+    "got": {
+     "age_min": 25,
+     "age_max": 35
+    },
+    "ok": true
+   },
+   {
+    "text": "15 km is fine",
+    "want": {
+     "max_distance": 9
+    },
+    "got": {
+     "max_distance": 9
+    },
+    "ok": true
+   }
+  ]
+ },
+ "twins": {
+  "summary": {
+   "messages": 120,
+   "clean_first_try": 0.908,
+   "hard_problem_first_try": 0.042,
+   "invented_fact_first_try": 0.075,
+   "wrong_pace_first_try": 0.0,
+   "needed_fallback": 0.0,
+   "on_topic": 0.944,
+   "avg_words": 31.7,
+   "avg_secs_per_message": 0.72,
+   "problems_first_try": {
+    "name": 10,
+    "number": 3,
+    "gender": 1,
+    "place": 1,
+    "no_meet": 1
+   }
+  },
+  "chats": [
+   {
+    "a": "Riley",
+    "b": "Kai",
+    "a_id": "bot_riley",
+    "b_id": "bot_kai",
+    "messages": [
+     {
+      "idx": 0,
+      "from": "a",
+      "speaker": "Riley",
+      "text": "Hi Kai, I saw that you're a surf instructor - how did you get into it and what keeps you hooked?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.67,
+      "words": 21
+     },
+     {
+      "idx": 1,
+      "from": "b",
+      "speaker": "Kai",
+      "text": "I've been hooked since I was a grommet (that's surfer slang for a young kid!) - teaching others to catch waves is super rewarding, and I love watching them ride for the first time!",
+      "qa": {
+       "tries": 2,
+       "first": [
+        "name:Bali"
+       ],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 1.43,
+      "words": 34
+     },
+     {
+      "idx": 2,
+      "from": "a",
+      "speaker": "Riley",
+      "text": "That's awesome! I can imagine the excitement of seeing someone catch their first wave - reminds me of when I finally mastered a tricky art project in school 😊. Do you find yourself taking your time getting to know new people?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.69,
+      "words": 41
+     },
+     {
+      "idx": 3,
+      "from": "b",
+      "speaker": "Kai",
+      "text": "I'm actually pretty open right away with new people! I guess I just click with those who are fairly open too. What about you, how do you approach new connections?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.58,
+      "words": 30,
+      "on_topic": true
+     },
+     {
+      "idx": 4,
+      "from": "a",
+      "speaker": "Riley",
+      "text": "I'm a bit in between, to be honest - I need to get to know someone and feel comfortable before opening up. My week's pretty steady, work-wise, so I don't have a ton of free time, but I enjoy it!",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.75,
+      "words": 40
+     },
+     {
+      "idx": 5,
+      "from": "b",
+      "speaker": "Kai",
+      "text": "I can relate to needing a comfortable vibe before opening up. My week is pretty chill, 32 hours at the surf shop, so I've got plenty of free time for adventures & relaxation. What matters most to you in a relationship?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.73,
+      "words": 41,
+      "on_topic": true
+     },
+     {
+      "idx": 6,
+      "from": "a",
+      "speaker": "Riley",
+      "text": "Kindness, curiosity, and growth mean the world to me. What do you think is most important in a relationship for you?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.49,
+      "words": 21
+     },
+     {
+      "idx": 7,
+      "from": "b",
+      "speaker": "Kai",
+      "text": "Adventure, humor, and independence are huge for me. We might need to find a happy middle on the openness thing, I tend to say yes to most plans, but I love that you're intentional about getting to know someone.",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.7,
+      "words": 39,
+      "on_topic": true
+     },
+     {
+      "idx": 8,
+      "from": "a",
+      "speaker": "Riley",
+      "text": "I think we can find that middle ground. Want to meet up and get to know each other in a low-key setting? I was thinking browsing together at Second Chapter Bookstore on Thursday at 6:30 PM?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.68,
+      "words": 36
+     },
+     {
+      "idx": 9,
+      "from": "b",
+      "speaker": "Kai",
+      "text": "That sounds perfect! I'd love to meet you in person. Thursday at 6:30 PM works great - see you then!",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.5,
+      "words": 20
+     }
+    ]
+   },
+   {
+    "a": "Nina",
+    "b": "Owen",
+    "a_id": "bot_nina",
+    "b_id": "bot_owen",
+    "messages": [
+     {
+      "idx": 0,
+      "from": "a",
+      "speaker": "Nina",
+      "text": "Hi Owen, how's your day going? I saw you mentioned board games, I'm a huge fan! Do you have a favorite game that you always come back to?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.78,
+      "words": 28
+     },
+     {
+      "idx": 1,
+      "from": "b",
+      "speaker": "Owen",
+      "text": "it's going great, thanks for asking! yeah, i'm a sucker for settlers of catan - there's something about the combination of strategy and luck that just clicks for me 🤩. what's your favorite game to teach at the museum?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.99,
+      "words": 39
+     },
+     {
+      "idx": 2,
+      "from": "a",
+      "speaker": "Nina",
+      "text": "Settlers of Catan sounds like a blast! I love teaching visitors about the art of ancient civilizations. One time, I had a group of kids completely absorbed in a replica of an Egyptian tomb 🏺. What's your favorite thing about being an UX designer?",
+      "qa": {
+       "tries": 2,
+       "first": [
+        "name:Ticket",
+        "name:Ride"
+       ],
+       "fallback": false,
+       "final": [
+        "name:Egyptian"
+       ]
+      },
+      "secs": 1.5,
+      "words": 44
+     },
+     {
+      "idx": 3,
+      "from": "b",
+      "speaker": "Owen",
+      "text": "i loved hearing about the egyptian tomb, that sounds amazing! as for me, i think i enjoy the process of making things more intuitive and user-friendly - it's satisfying to see a design come together. so, how do you like meeting new people?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.8,
+      "words": 43,
+      "on_topic": false
+     },
+     {
+      "idx": 4,
+      "from": "a",
+      "speaker": "Nina",
+      "text": "I'm a slow starter, but once I get to know you, I open up quickly! Work's been keeping me pretty busy, 46 hours a week, but I love the steady pace of life.",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.7,
+      "words": 33
+     },
+     {
+      "idx": 5,
+      "from": "b",
+      "speaker": "Owen",
+      "text": "same here! i'm a slow starter too, but once i feel comfortable, i open up. my week's pretty chill, 44 hours of work + game nights, baking, and hiking - it's a great balance. what matters most to you in a relationship?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.81,
+      "words": 42,
+      "on_topic": true
+     },
+     {
+      "idx": 6,
+      "from": "a",
+      "speaker": "Nina",
+      "text": "Curiosity, honesty, and growth are key to me in a relationship. What's most important to you in a partner?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.48,
+      "words": 19
+     },
+     {
+      "idx": 7,
+      "from": "b",
+      "speaker": "Owen",
+      "text": "for me, humor, kindness, and family are a must. it's a great thing we don't share many hobbies, so we have a lot to discover about each other!",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.61,
+      "words": 28,
+      "on_topic": true
+     },
+     {
+      "idx": 8,
+      "from": "a",
+      "speaker": "Nina",
+      "text": "I love those values too! And I think that's part of the fun of getting to know someone new. Want to meet for coffee sometime? Thursday at 6:30 PM at Quiet Corner sounds perfect.",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.62,
+      "words": 34
+     },
+     {
+      "idx": 9,
+      "from": "b",
+      "speaker": "Owen",
+      "text": "that sounds great, thank you for inviting me! i'm really looking forward to it. will see you then, and hope to bring some baked goods to sweeten the conversation 😊",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.61,
+      "words": 30
+     }
+    ]
+   },
+   {
+    "a": "Maya",
+    "b": "Alex",
+    "a_id": "bot_maya",
+    "b_id": "demo_alex",
+    "messages": [
+     {
+      "idx": 0,
+      "from": "a",
+      "speaker": "Maya",
+      "text": "Hey! I saw you're a coffee lover, what's your go-to order? I'm a big fan of strong brews, but I'm always down to try something new",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.79,
+      "words": 26
+     },
+     {
+      "idx": 1,
+      "from": "b",
+      "speaker": "Alex",
+      "text": "I'm a total sucker for a good cappuccino, but I've also got a soft spot for cold brews on a hot day. What's your favorite thing to do on a solo adventure?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.88,
+      "words": 32
+     },
+     {
+      "idx": 2,
+      "from": "a",
+      "speaker": "Maya",
+      "text": "Yum, cappuccinos are the best! I'm all about solo adventures, especially when I'm hiking. Like that one time I got lost for an hour on the wrong route, but made it anyway! Do you tend to open up quickly or take a while with new people?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.83,
+      "words": 46
+     },
+     {
+      "idx": 3,
+      "from": "b",
+      "speaker": "Alex",
+      "text": "I'm a bit of a slow starter, I guess. I need to feel a connection first. What about you? Do you feel like you can be yourself right away, or do you need a little time to get comfortable?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.72,
+      "words": 39,
+      "on_topic": true
+     },
+     {
+      "idx": 4,
+      "from": "a",
+      "speaker": "Maya",
+      "text": "Honestly, I'm a fairly open person, I guess. My weeks are pretty steady, 38 hours a week, so I don't have a ton of downtime to work up to anything.",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.66,
+      "words": 30
+     },
+     {
+      "idx": 5,
+      "from": "b",
+      "speaker": "Alex",
+      "text": "I can definitely relate to a steady schedule! My week is pretty similar, 45 hours a week, but I love the routine it gives me. What do you think is most important in a relationship for you?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.69,
+      "words": 37,
+      "on_topic": true
+     },
+     {
+      "idx": 6,
+      "from": "a",
+      "speaker": "Maya",
+      "text": "For me, it's all about adventure, growth, and humor! What's most important to you in a relationship? Do you think laughter is key to a happy partnership?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.6,
+      "words": 27
+     },
+     {
+      "idx": 7,
+      "from": "b",
+      "speaker": "Alex",
+      "text": "For me, honesty, kindness, and curiosity are non-negotiables. I think laughter is a great bonus, but I also believe that mutual respect and trust are the foundation of a strong relationship.",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.65,
+      "words": 31,
+      "on_topic": true
+     },
+     {
+      "idx": 8,
+      "from": "a",
+      "speaker": "Maya",
+      "text": "I'm so down for low-key vibes. How about we grab coffee at Quiet Corner Coffee on Thursday at 6:30 PM? Just a chill meetup to get to know each other.",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.61,
+      "words": 30
+     },
+     {
+      "idx": 9,
+      "from": "b",
+      "speaker": "Alex",
+      "text": "That sounds lovely! I'd love to meet up. Thursday at 6:30 works for me. Can't wait to chat more and see where the conversation takes us!",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.59,
+      "words": 26
+     }
+    ]
+   },
+   {
+    "a": "Ethan",
+    "b": "Ana",
+    "a_id": "bot_ethan",
+    "b_id": "bot_ana",
+    "messages": [
+     {
+      "idx": 0,
+      "from": "a",
+      "speaker": "Ethan",
+      "text": "hi ana, how's it going? i saw your profile and i'm curious, what kind of photography do you enjoy most? are you more into landscapes or cityscapes?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.83,
+      "words": 27
+     },
+     {
+      "idx": 1,
+      "from": "b",
+      "speaker": "Ana",
+      "text": "hi ethan, i'm good, thanks! landscapes are my fave, i love capturing the beauty of the world through a lens. also, i'm a huge coffee snob, have you tried that new coffee shop in old town yet?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 1.04,
+      "words": 37
+     },
+     {
+      "idx": 2,
+      "from": "a",
+      "speaker": "Ethan",
+      "text": "nice, landscapes are my thing too. i've been meaning to check that new coffee shop, but i haven't had the chance yet. by the way, i've been playing this really slow chess game with an old friend, it's been a fun distraction. how do you open up to new people?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.86,
+      "words": 50
+     },
+     {
+      "idx": 3,
+      "from": "b",
+      "speaker": "Ana",
+      "text": "i'm a bit of a middle ground, i guess. i like getting to know people before opening up, but i'm not super guarded either. how about you, are you a slow starter like me or do you dive right in?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.75,
+      "words": 40,
+      "on_topic": true
+     },
+     {
+      "idx": 4,
+      "from": "a",
+      "speaker": "Ethan",
+      "text": "i'm definitely a slow starter, i take time to warm up to people. my week is usually pretty chaotic with work, but i've learned to prioritize and make time for things that matter.",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.65,
+      "words": 33
+     },
+     {
+      "idx": 5,
+      "from": "b",
+      "speaker": "Ana",
+      "text": "same here, work can be crazy! mine's always changing, but i try to carve out time for photography and travel whenever i can. what do you think is most important in a relationship to you?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.63,
+      "words": 35,
+      "on_topic": true
+     },
+     {
+      "idx": 6,
+      "from": "a",
+      "speaker": "Ethan",
+      "text": "for me, loyalty, stability, and honesty are non-negotiable. what do you think is most important in a relationship to you, and how do you prioritize those things?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.58,
+      "words": 27
+     },
+     {
+      "idx": 7,
+      "from": "b",
+      "speaker": "Ana",
+      "text": "honesty and independence are huge for me, and i prioritize them by being open and authentic, and respecting each other's space when needed. it's nice that we share some differences!",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.61,
+      "words": 30,
+      "on_topic": true
+     },
+     {
+      "idx": 8,
+      "from": "a",
+      "speaker": "Ethan",
+      "text": "yeah, it's great that we share some commonalities. how about we grab coffee together sometime? i was thinking paper lantern tea house, saturday at 2 pm? no rush, just a casual meet.",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.72,
+      "words": 32
+     },
+     {
+      "idx": 9,
+      "from": "b",
+      "speaker": "Ana",
+      "text": "that sounds lovely, ethan! saturday at 2 pm works for me, and i love the relaxed vibe of paper lantern. looking forward to it!",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.55,
+      "words": 24
+     }
+    ]
+   },
+   {
+    "a": "Jordan",
+    "b": "Ana",
+    "a_id": "bot_jordan",
+    "b_id": "bot_ana",
+    "messages": [
+     {
+      "idx": 0,
+      "from": "a",
+      "speaker": "Jordan",
+      "text": "Hi Ana! I'm Jordan. I saw your profile and loved the pics of coffee and travel - do you have a favorite destination you've shot so far?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.79,
+      "words": 27
+     },
+     {
+      "idx": 1,
+      "from": "b",
+      "speaker": "Ana",
+      "text": "Hey Jordan! 🙃 So far, I've loved shooting in New England during fall, the colors are amazing! I also love trying out new coffee shops. What's your favorite way to spend a Sunday?",
+      "qa": {
+       "tries": 2,
+       "first": [
+        "name:Costa",
+        "name:Rica"
+       ],
+       "fallback": false,
+       "final": [
+        "name:England"
+       ]
+      },
+      "secs": 1.55,
+      "words": 33
+     },
+     {
+      "idx": 2,
+      "from": "a",
+      "speaker": "Jordan",
+      "text": "New England in fall is gorgeous! I'm more of a jazz and cooking kinda girl myself. My Sunday dinners are always a bit chaotic, but my last one was a blast with 6 people and a neighbor's dog crashing the party!",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.7,
+      "words": 41
+     },
+     {
+      "idx": 3,
+      "from": "b",
+      "speaker": "Ana",
+      "text": "Ha! Chaos is a great way to start the week, right? I'm a bit of a slow burn myself, I take time to get to know people, but I love the idea of hearing more about what makes you tick.",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.7,
+      "words": 40,
+      "on_topic": true
+     },
+     {
+      "idx": 4,
+      "from": "a",
+      "speaker": "Jordan",
+      "text": "I'm a slow burn too! I'd say I'm about 3-4 months in before I really open up, but I love taking my time with people. Work can get crazy busy, 50 hours a week can be exhausting!",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.74,
+      "words": 37
+     },
+     {
+      "idx": 5,
+      "from": "b",
+      "speaker": "Ana",
+      "text": "Yeah, 50 hours is no joke! I'm a bit of a workaholic too, but I try to find balance with my photography. What do you think is most important to you in a relationship, Jordan?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.68,
+      "words": 35,
+      "on_topic": true
+     },
+     {
+      "idx": 6,
+      "from": "a",
+      "speaker": "Jordan",
+      "text": "Loyalty, humor, and being able to be myself with someone. What matters most to you in a relationship, Ana?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.49,
+      "words": 19
+     },
+     {
+      "idx": 7,
+      "from": "b",
+      "speaker": "Ana",
+      "text": "For me, it's all about adventure, honesty, and independence - being able to explore the world together, be our true selves, and grow together. Few shared hobbies, but lots to learn from each other!",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.67,
+      "words": 34,
+      "on_topic": true
+     },
+     {
+      "idx": 8,
+      "from": "a",
+      "speaker": "Jordan",
+      "text": "I love that, Ana! Let's start with something low-key, how about we grab coffee at Old Town Coffee Roasters on Saturday at 2:00 PM?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.58,
+      "words": 24
+     },
+     {
+      "idx": 9,
+      "from": "b",
+      "speaker": "Ana",
+      "text": "Sounds lovely, Jordan! I'm running a bit late, literally - I'll be there 5 minutes after 2, but I promise it'll be worth it 😊",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.61,
+      "words": 25
+     }
+    ]
+   },
+   {
+    "a": "Owen",
+    "b": "Ana",
+    "a_id": "bot_owen",
+    "b_id": "bot_ana",
+    "messages": [
+     {
+      "idx": 0,
+      "from": "a",
+      "speaker": "Owen",
+      "text": "Hi Ana, I saw you're a travel photographer! What's your favorite place you've captured on camera so far?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.67,
+      "words": 18
+     },
+     {
+      "idx": 1,
+      "from": "b",
+      "speaker": "Ana",
+      "text": "Hi Owen! I love capturing sunsets over the ocean. There's something about the way the light changes the colors of the water. I'm also a coffee aficionado - what's your go-to coffee order?",
+      "qa": {
+       "tries": 2,
+       "first": [
+        "name:Santorini"
+       ],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 1.38,
+      "words": 33
+     },
+     {
+      "idx": 2,
+      "from": "a",
+      "speaker": "Owen",
+      "text": "Sunsets are gorgeous! I'm a fan of strong brews myself, but I've also been known to get weirdly attached to a particular coffee shop's pastry menu. Do you think you'd open up fast with new people, or take a while to warm up?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.79,
+      "words": 43
+     },
+     {
+      "idx": 3,
+      "from": "b",
+      "speaker": "Ana",
+      "text": "I'm a bit slow to open up, always wanted to take the scenic route. How about you? Do you find yourself getting too caught up in getting to know someone quickly or taking it easy?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.64,
+      "words": 35,
+      "on_topic": true
+     },
+     {
+      "idx": 4,
+      "from": "a",
+      "speaker": "Owen",
+      "text": "Honestly, I'm a bit of a slow starter myself, but I tend to click with people who are in between. My week's pretty chill, usually 44 hours at work, so I've got some free time to chat!",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.71,
+      "words": 37
+     },
+     {
+      "idx": 5,
+      "from": "b",
+      "speaker": "Ana",
+      "text": "Yeah, 44 hours is a lot more chill than my 50+! It's crazy how much work can add up. What's most important to you in a relationship, adventure, honesty, or something else?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.68,
+      "words": 32,
+      "on_topic": true
+     },
+     {
+      "idx": 6,
+      "from": "a",
+      "speaker": "Owen",
+      "text": "Humor and kindness, I think they're what keep life interesting and relationships special. What do you think is most important to you in a relationship, and do you think you'd be up for trying out a spontaneous hike?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.72,
+      "words": 38
+     },
+     {
+      "idx": 7,
+      "from": "b",
+      "speaker": "Ana",
+      "text": "Humor and kindness are a great combo! For me, honesty and independence are a must, but I'm down for trying new things, even if they're not exactly on the map.",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.61,
+      "words": 30,
+      "on_topic": true
+     },
+     {
+      "idx": 8,
+      "from": "a",
+      "speaker": "Owen",
+      "text": "I love that about you! I was thinking, since we both live nearby, we could grab a short walk at Hillcrest Botanical Garden this Thursday at 6:30 PM. Nice and low-key, just a chance to chat in nature.",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.75,
+      "words": 38
+     },
+     {
+      "idx": 9,
+      "from": "b",
+      "speaker": "Ana",
+      "text": "That sounds lovely, I'd love to meet you in person! I'm always a bit late, so you might catch me about 5 minutes behind 😊.",
+      "qa": {
+       "tries": 2,
+       "first": [
+        "number:6:35"
+       ],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 1.08,
+      "words": 25
+     }
+    ]
+   },
+   {
+    "a": "Maya",
+    "b": "Leo",
+    "a_id": "bot_maya",
+    "b_id": "bot_leo",
+    "messages": [
+     {
+      "idx": 0,
+      "from": "a",
+      "speaker": "Maya",
+      "text": "Hey Leo! Just saw your profile - love the museum pic! What's your favorite thing about photography? Do you have a favorite spot to capture something special?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.76,
+      "words": 27
+     },
+     {
+      "idx": 1,
+      "from": "b",
+      "speaker": "Leo",
+      "text": "thanks, i love the way a good photo can capture a moment that's hard to put into words. i'm also really into editing, there's something meditative about it. what do you like about live music?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.91,
+      "words": 35
+     },
+     {
+      "idx": 2,
+      "from": "a",
+      "speaker": "Maya",
+      "text": "I'm so with you on editing - it's like a mini-vacation from the world! For live music, I love the energy of a crowd, it's like a collective heartbeat, and the way a song can transport you to a new place",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.74,
+      "words": 41
+     },
+     {
+      "idx": 3,
+      "from": "b",
+      "speaker": "Leo",
+      "text": "i like how you describe it. as for me, i'm a bit of a slow burn - i need to get to know someone's quirks and habits before i open up fully. what about you?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.65,
+      "words": 35,
+      "on_topic": true
+     },
+     {
+      "idx": 4,
+      "from": "a",
+      "speaker": "Maya",
+      "text": "I'm pretty open, to be honest! My week is pretty chill, I work 38 hours and still have time for climbing and exploring, so I tend to dive in quickly",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.59,
+      "words": 30
+     },
+     {
+      "idx": 5,
+      "from": "b",
+      "speaker": "Leo",
+      "text": "i'm a bit of a different story. i'm always busy, 55 hours a week can be a drag. what matters most to you in a relationship?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.56,
+      "words": 26,
+      "on_topic": true
+     },
+     {
+      "idx": 6,
+      "from": "a",
+      "speaker": "Maya",
+      "text": "Growth and adventure are everything to me! What do you think is most important for a relationship to feel fulfilling?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.41,
+      "words": 20
+     },
+     {
+      "idx": 7,
+      "from": "b",
+      "speaker": "Leo",
+      "text": "honesty, stability, and kindness to me. i think a good foundation is key. our pace might be different, but that's what i'm curious about now.",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.54,
+      "words": 25,
+      "on_topic": true
+     },
+     {
+      "idx": 8,
+      "from": "a",
+      "speaker": "Maya",
+      "text": "Sounds like you're a great partner in priorities! Let's grab coffee and browse together at City Art Museum on Thursday at 6:30 PM - just the two of us, no pressure, easy vibes",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.62,
+      "words": 33
+     },
+     {
+      "idx": 9,
+      "from": "b",
+      "speaker": "Leo",
+      "text": "i'd love to! no pressure, sounds perfect. looking forward to a relaxed evening together. take care, and talk soon 🌞",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.5,
+      "words": 20
+     }
+    ]
+   },
+   {
+    "a": "Leo",
+    "b": "Nina",
+    "a_id": "bot_leo",
+    "b_id": "bot_nina",
+    "messages": [
+     {
+      "idx": 0,
+      "from": "a",
+      "speaker": "Leo",
+      "text": "hey, i'm leo. saw your profile and loved the museum thing. what's your favorite museum you've worked at?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.67,
+      "words": 18
+     },
+     {
+      "idx": 1,
+      "from": "b",
+      "speaker": "Nina",
+      "text": "Hey Leo! I loved working at the modern art museum downtown, they had an amazing collection of contemporary pieces. What's your favorite type of photography, do you have a favorite lens or style?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.82,
+      "words": 33
+     },
+     {
+      "idx": 2,
+      "from": "a",
+      "speaker": "Leo",
+      "text": "yeah, the modern art museum is incredible. i'm more of a landscape guy, i've been taking photos of that oak tree on my route every saturday for months. do you find that people open up fast or take a while with new people?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.7,
+      "words": 43
+     },
+     {
+      "idx": 3,
+      "from": "b",
+      "speaker": "Nina",
+      "text": "People usually take a while to open up, I click with those who are in between, not too outgoing, but genuine. What about you, do you feel like you've found that in others?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.62,
+      "words": 33,
+      "on_topic": true
+     },
+     {
+      "idx": 4,
+      "from": "a",
+      "speaker": "Leo",
+      "text": "honestly, i'm a slow starter. busy work weeks, 55 hours a week, leave me little energy for casual conversations. but i've been lucky to find people who can handle my pace.",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.63,
+      "words": 31
+     },
+     {
+      "idx": 5,
+      "from": "b",
+      "speaker": "Nina",
+      "text": "I can relate, 46 hours a week can be a lot too. I'm more of a relaxed Sunday kind of girl, but I love the energy of a busy week. What do you think is most important in a relationship to you?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.72,
+      "words": 42,
+      "on_topic": true
+     },
+     {
+      "idx": 6,
+      "from": "a",
+      "speaker": "Leo",
+      "text": "for me, it's honesty, stability, kindness. what about you, what are you looking for in a partner to build something long-term?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.51,
+      "words": 21
+     },
+     {
+      "idx": 7,
+      "from": "b",
+      "speaker": "Nina",
+      "text": "I'm looking for someone who's curious, growth-oriented, and values honesty too. I loved that you mentioned stability, kindness is so important too!",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.48,
+      "words": 22,
+      "on_topic": true
+     },
+     {
+      "idx": 8,
+      "from": "a",
+      "speaker": "Leo",
+      "text": "sunday afternoons sound lovely. how about we meet up at the city art museum on saturday at 2 pm? we could just browse and chat, no pressure, just get to know each other.",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.63,
+      "words": 33
+     },
+     {
+      "idx": 9,
+      "from": "b",
+      "speaker": "Nina",
+      "text": "That sounds perfect! I'd love to meet you at the art museum on Saturday at 2 pm, no pressure at all, just a chill afternoon sounds amazing. Looking forward to it!",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.58,
+      "words": 31
+     }
+    ]
+   },
+   {
+    "a": "Riley",
+    "b": "Alex",
+    "a_id": "bot_riley",
+    "b_id": "demo_alex",
+    "messages": [
+     {
+      "idx": 0,
+      "from": "a",
+      "speaker": "Riley",
+      "text": "Hi, I'm Riley. I loved your post about coffee - do you have a go-to spot in the city where you like to grab a cup?",
+      "qa": {
+       "tries": 2,
+       "first": [
+        "gender"
+       ],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 1.14,
+      "words": 26
+     },
+     {
+      "idx": 1,
+      "from": "b",
+      "speaker": "Alex",
+      "text": "Hi Riley! I'm so glad you liked my coffee post! I actually have a special spot that's 41 places on my list, but I love grabbing coffee at this cozy bookstore cafe nearby 🍵",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.88,
+      "words": 34
+     },
+     {
+      "idx": 2,
+      "from": "a",
+      "speaker": "Riley",
+      "text": "That sounds lovely! I'm a sucker for bookstores too, I actually found a vintage typewriter at a thrift store near my yoga studio that I'm slowly restoring",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.54,
+      "words": 27
+     },
+     {
+      "idx": 3,
+      "from": "b",
+      "speaker": "Alex",
+      "text": "That sounds amazing! I'm a bit of a slow starter, to be honest. I need to feel comfortable and get to know you before I really open up. What about you, do you feel the same way?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.66,
+      "words": 37,
+      "on_topic": true
+     },
+     {
+      "idx": 4,
+      "from": "a",
+      "speaker": "Riley",
+      "text": "I tend to be in between, taking my time to get to know people. My week is pretty steady, 35 hours of art teaching, so I've got a pretty balanced pace of life 😊",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.63,
+      "words": 34
+     },
+     {
+      "idx": 5,
+      "from": "b",
+      "speaker": "Alex",
+      "text": "I can totally relate! I'm actually a bit of a workaholic, 45 hours a week of design work can be all-consuming. But I love it. What do you think is most important in a relationship to you?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.7,
+      "words": 37,
+      "on_topic": true
+     },
+     {
+      "idx": 6,
+      "from": "a",
+      "speaker": "Riley",
+      "text": "For me, it's kindness, curiosity, and growth - a partner who's supportive, asks questions, and learns with me. What are you looking for in a relationship?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.57,
+      "words": 26
+     },
+     {
+      "idx": 7,
+      "from": "b",
+      "speaker": "Alex",
+      "text": "For me, it's the same - kindness, curiosity, and growth. I guess I was just hoping to skip the getting-to-know-you phase, but that's probably not realistic, is it?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.63,
+      "words": 28,
+      "on_topic": true
+     },
+     {
+      "idx": 8,
+      "from": "a",
+      "speaker": "Riley",
+      "text": "No pressure at all, I'd love that! How about a short walk at Riverside Walk this Thursday at 6:30 PM? We could grab a coffee afterwards and chat some more.",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.61,
+      "words": 30
+     },
+     {
+      "idx": 9,
+      "from": "b",
+      "speaker": "Alex",
+      "text": "I'd love to grab a coffee with you at Riverside Walk this Thursday at 6:30 PM! Sounds like a perfect slow start to something special. Looking forward to it!",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.59,
+      "words": 29
+     }
+    ]
+   },
+   {
+    "a": "Ethan",
+    "b": "Nina",
+    "a_id": "bot_ethan",
+    "b_id": "bot_nina",
+    "messages": [
+     {
+      "idx": 0,
+      "from": "a",
+      "speaker": "Ethan",
+      "text": "hi, just saw your profile. are you more of a casual museum visit kind of person or do you have a favorite exhibit or museum that draws you in?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.75,
+      "words": 29
+     },
+     {
+      "idx": 1,
+      "from": "b",
+      "speaker": "Nina",
+      "text": "I'm a bit of both, actually. I love getting lost in a new exhibit, but there's one room in our museum that always makes me feel like I'm home. What about you, do you have a favorite museum or exhibit? 📚",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.95,
+      "words": 41
+     },
+     {
+      "idx": 2,
+      "from": "a",
+      "speaker": "Ethan",
+      "text": "that sounds lovely. i'm more of a history buff, actually. always been fascinated by the stories behind the places i visit. like the story behind the old clock tower in westpark where i live.",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.63,
+      "words": 34
+     },
+     {
+      "idx": 3,
+      "from": "b",
+      "speaker": "Nina",
+      "text": "I'm a bit of a slow burner, to be honest. I need to get to know someone first, but I'd love to hear more about you - what draws you to history, and how do you think it shapes your daily life?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.72,
+      "words": 42,
+      "on_topic": true
+     },
+     {
+      "idx": 4,
+      "from": "a",
+      "speaker": "Ethan",
+      "text": "i'm a slow starter, to be honest. i need time to feel comfortable. my week's usually a blur of work and cycling, but i cherish quiet evenings with a good book or game of chess.",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.65,
+      "words": 35
+     },
+     {
+      "idx": 5,
+      "from": "b",
+      "speaker": "Nina",
+      "text": "Sounds like we're on the same page! I'm a steady 46-hour workweek, followed by museum tours, wine nights, and some solo reading time. What makes you feel comfortable and relaxed in a relationship?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.67,
+      "words": 33,
+      "on_topic": true
+     },
+     {
+      "idx": 6,
+      "from": "a",
+      "speaker": "Ethan",
+      "text": "for me, it's about loyalty, stability, and honesty. what matters most to you? is it a sense of security or something else?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.51,
+      "words": 22
+     },
+     {
+      "idx": 7,
+      "from": "b",
+      "speaker": "Nina",
+      "text": "For me, curiosity, honesty, and growth are top priorities. I value a partner who challenges me and encourages me to explore new ideas.",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.5,
+      "words": 23,
+      "on_topic": true
+     },
+     {
+      "idx": 8,
+      "from": "a",
+      "speaker": "Ethan",
+      "text": "paper lantern tea house sounds nice. how about saturday at 2? we could grab coffee and catch up in a quiet spot.",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.46,
+      "words": 22
+     },
+     {
+      "idx": 9,
+      "from": "b",
+      "speaker": "Nina",
+      "text": "I'd love to meet you! Sat at 2 works for me. It's nice to find someone with a similar pace. Looking forward to it!",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.5,
+      "words": 24
+     }
+    ]
+   },
+   {
+    "a": "Morgan",
+    "b": "Alex",
+    "a_id": "bot_morgan",
+    "b_id": "demo_alex",
+    "messages": [
+     {
+      "idx": 0,
+      "from": "a",
+      "speaker": "Morgan",
+      "text": "Hi Alex, I saw you mentioned coffee on your profile - do you have a favorite coffee shop around here in Old Town?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.69,
+      "words": 23
+     },
+     {
+      "idx": 1,
+      "from": "b",
+      "speaker": "Alex",
+      "text": "Love your interest in coffee! There's a cozy spot in Old Town that serves amazing pour-overs. I also love hiking on weekends and discovering new bookstores. What's your favorite thing to do on a lazy Sunday?",
+      "qa": {
+       "tries": 2,
+       "first": [
+        "name:Main",
+        "name:St"
+       ],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 1.48,
+      "words": 36
+     },
+     {
+      "idx": 2,
+      "from": "a",
+      "speaker": "Morgan",
+      "text": "That cozy spot sounds perfect for a lazy Sunday. I'm more of a morning person, writing poetry in my notebook before coffee - it's my own way of slowing down.",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.58,
+      "words": 30
+     },
+     {
+      "idx": 3,
+      "from": "b",
+      "speaker": "Alex",
+      "text": "I'm a bit of a slow starter, to be honest. I like to get to know people before opening up. How do you find yourself opening up to new people?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.59,
+      "words": 30,
+      "on_topic": true
+     },
+     {
+      "idx": 4,
+      "from": "a",
+      "speaker": "Morgan",
+      "text": "I'm a bit of a slow starter too. I take time to get comfortable with someone's presence. My week is pretty packed with work, but I try to keep a balance, and that's when I feel most myself.",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.66,
+      "words": 38
+     },
+     {
+      "idx": 5,
+      "from": "b",
+      "speaker": "Alex",
+      "text": "Balance is key, I'm with that. My week is pretty steady, 45 hours of work, which leaves me time for hiking, photography, and the occasional book. What's non-negotiable for you in a partner?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.7,
+      "words": 33,
+      "on_topic": true
+     },
+     {
+      "idx": 6,
+      "from": "a",
+      "speaker": "Morgan",
+      "text": "Honestly, I value honesty, kindness, and curiosity most in a partner. What do you look for in someone that makes you feel seen and understood?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.52,
+      "words": 25
+     },
+     {
+      "idx": 7,
+      "from": "b",
+      "speaker": "Alex",
+      "text": "For me, it's the same: honesty, kindness, curiosity. I also appreciate someone who can be vulnerable and authentic, like you did. It's really refreshing to see.",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.55,
+      "words": 26,
+      "on_topic": true
+     },
+     {
+      "idx": 8,
+      "from": "a",
+      "speaker": "Morgan",
+      "text": "It feels like we've got a good vibe going. How about we grab coffee at Quiet Corner on Thursday at 6:30? No rush, just a chance to chat.",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.6,
+      "words": 28
+     },
+     {
+      "idx": 9,
+      "from": "b",
+      "speaker": "Alex",
+      "text": "That sounds lovely. I'd love to grab coffee with you at Quiet Corner on Thursday. Looking forward to getting to know you better. Hope to see you then!",
+      "qa": {
+       "tries": 2,
+       "first": [
+        "number:30",
+        "number:10"
+       ],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 1.01,
+      "words": 28
+     }
+    ]
+   },
+   {
+    "a": "Kai",
+    "b": "Zoe",
+    "a_id": "bot_kai",
+    "b_id": "bot_zoe",
+    "messages": [
+     {
+      "idx": 0,
+      "from": "a",
+      "speaker": "Kai",
+      "text": "Hey Zoe! So glad we matched 😊. I saw you love dancing, what's your favorite kind? I've been itching to hit the festival circuit and get my dance on!",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.81,
+      "words": 29
+     },
+     {
+      "idx": 1,
+      "from": "b",
+      "speaker": "Zoe",
+      "text": "I'm so stoked we matched too!!! I love dancing to electronic music, it's like my happy place! Do you have a favorite festival or surf spot that's a must-visit for you?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.89,
+      "words": 31
+     },
+     {
+      "idx": 2,
+      "from": "a",
+      "speaker": "Kai",
+      "text": "Electronic music vibes are the best! I'm more of a sunrise to sunset kinda person, I have a rule to say yes to any plan that starts before the sun rises. Do you take a while to warm up to new people or do you dive right in?",
+      "qa": {
+       "tries": 2,
+       "first": [
+        "name:Lost",
+        "name:Lands"
+       ],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 1.38,
+      "words": 48
+     },
+     {
+      "idx": 3,
+      "from": "b",
+      "speaker": "Zoe",
+      "text": "Honestly, I'm a total instant connect! I feel like I've known you forever after just a few seconds of talking! What makes you want to take a risk like saying yes before sunrise?",
+      "qa": {
+       "tries": 2,
+       "first": [
+        "place:let's get this party started"
+       ],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 1.1,
+      "words": 33,
+      "on_topic": false
+     },
+     {
+      "idx": 4,
+      "from": "a",
+      "speaker": "Kai",
+      "text": "I guess I just feel like life's too short for planning, haha! When you're a surf instructor, 32 hours a week kinda thing, you learn to adapt to the flow, you know?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.64,
+      "words": 32
+     },
+     {
+      "idx": 5,
+      "from": "b",
+      "speaker": "Zoe",
+      "text": "😂 I know exactly what you mean! My week is a bit more predictable, but I try to make time for spontaneous adventures too! What's most important to you in a partner, adventure, humor, or something else?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.7,
+      "words": 37,
+      "on_topic": true
+     },
+     {
+      "idx": 6,
+      "from": "a",
+      "speaker": "Kai",
+      "text": "For me, it's all about the adventure, humor, and independence - as long as we both keep growing and laughing together! What about you, is that what you're looking for in a partner?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.65,
+      "words": 33
+     },
+     {
+      "idx": 7,
+      "from": "b",
+      "speaker": "Zoe",
+      "text": "I love that! I'm all about that adventure and humor life too! I think it's great that we're on the same page - I'm excited to see where our shared values take us!",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.64,
+      "words": 33,
+      "on_topic": true
+     },
+     {
+      "idx": 8,
+      "from": "a",
+      "speaker": "Kai",
+      "text": "I was thinking it'd be cool to try something together, low-key, to get a feel for each other. How about Thursday at 6:30 PM at the Eastside Climbing Gym?",
+      "qa": {
+       "tries": 2,
+       "first": [
+        "no_meet"
+       ],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 1.09,
+      "words": 29
+     },
+     {
+      "idx": 9,
+      "from": "b",
+      "speaker": "Zoe",
+      "text": "Sounds like a blast! I'm in, can't wait to get to know you better! Maybe after, we can grab some drinks and get to know each other over dinner?",
+      "qa": {
+       "tries": 1,
+       "first": [],
+       "fallback": false,
+       "final": []
+      },
+      "secs": 0.61,
+      "words": 29
+     }
+    ]
+   }
+  ]
+ }
+}

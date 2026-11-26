@@ -1,0 +1,189 @@
+[
+ {
+  "id": "d12",
+  "a": "tr_ezra",
+  "b": "tr_diego",
+  "messages": [
+   "Hey Diego! Saw soccer on your profile. Are you in a league or more of a pickup person?",
+   "Pickup, mostly! Whoever shows up. I also love street food, like seriously love it. What kind of cooking classes do you take?",
+   "Ha, all kinds. I'm slowly perfecting one ramen recipe and tracking every attempt in a spreadsheet. Do you open up fast with new people, or take a while?",
+   "Somewhere in between! Depends on the person. You?",
+   "In between too. My weeks are pretty full, so I'm big on planning weekends. I'll absolutely ask about yours.",
+   "Ha, love that! My weeks are long shifts, so weekends are for tacos. What matters most to you in a relationship?",
+   "Growing together, loyalty, and a lot of laughing. What about you?",
+   "Humor, loyalty, adventure! And honestly I'm more see-where-it-goes right now, which might be different from you.",
+   "I appreciate you saying that. Coffee at Old Town Coffee Roasters, Saturday at 2:00? Easy, no pressure.",
+   "That could be fun! Let me check my week. I'd like to talk about what we're each hoping for in person."
+  ]
+ },
+ {
+  "id": "d13",
+  "a": "tr_diego",
+  "b": "tr_malik",
+  "messages": [
+   "Hey Malik! Basketball on your profile, nice. Do you still play, or mostly watch?",
+   "Still play, badly but happily. I also host a board game night, which might be my favorite thing. What do you do when you're off shift?",
+   "Game night sounds great! Off shift I'm hunting tacos. I keep a ranked list of every taco truck in town. Do you open up fast with new people, or take your time?",
+   "Pretty fast, honestly. I'll talk to anyone at game night. How about you?",
+   "In between! I warm up once we're laughing. My weeks are long shifts, so I keep weekends loose.",
+   "Laughing works on me too. My weeks are steady, about 40 hours of teaching. What matters most to you in a relationship?",
+   "Humor, loyalty, and a bit of adventure! You?",
+   "Humor, curiosity, kindness. And I'm hoping for friendship first, which might be slower than you'd like.",
+   "Totally fine with me! Coffee at Quiet Corner Coffee, Thursday at 6:30? Super chill.",
+   "That sounds good. Let me check my week, and I'd like to talk about what we're each hoping for in person."
+  ]
+ },
+ {
+  "id": "d14",
+  "a": "tr_malik",
+  "b": "tr_ezra",
+  "messages": [
+   "Hi Ezra! Saw cooking classes on your profile. What's the best thing you've learned to make?",
+   "Honestly, I'm still working on one ramen. I also boulder, which takes way less patience. Do you cook a lot?",
+   "I cook for game night every Friday. It hasn't missed a Friday in two years. Do you open up fast with new people, or take a while?",
+   "In between, I'd say. Game night sounds like a good way to find out. You?",
+   "I'm pretty open from the start. Weeks are steady, about 40 hours of teaching.",
+   "That sounds like a good rhythm. My weeks get full, so weekends are where the fun happens. What matters most to you in a relationship?",
+   "Humor, curiosity, kindness. And you?",
+   "Growth, loyalty, humor. I'm hoping for something long-term, though, so we might want different things.",
+   "Good to know, thanks for saying it. Coffee at Quiet Corner Coffee, Thursday at 6:30? No pressure at all.",
+   "That sounds nice. Let me check my week. What we're each hoping for feels like an in-person talk."
+  ]
+ },
+ {
+  "id": "d15",
+  "a": "tr_ezra",
+  "b": "tr_rowan",
+  "messages": [
+   "Hi Rowan! You climb too? Ropes or bouldering?",
+   "ropes mostly. i read a lot of sci-fi on rest days. you boulder?",
+   "I do, badly but often. Off the wall I'm perfecting one ramen recipe, with a spreadsheet for every attempt. Are you quick to open up with new people?",
+   "in between. i'll warm up once i trust your spreadsheet. you",
+   "In between for me too. My weeks get busy, so I protect my weekends. I'll probably ask about yours.",
+   "fair. mine's steady, about 44 hours. what matters most to you in a relationship",
+   "Growth, loyalty, and someone I can laugh with. You?",
+   "honesty, curiosity, independence. i like that laughing made your list",
+   "Want to take a short walk at Riverside Walk, Thursday at 6:30? Very low-key.",
+   "could work. i'll check my week"
+  ]
+ },
+ {
+  "id": "d16",
+  "a": "tr_hana",
+  "b": "tr_felix",
+  "messages": [
+   "Hi Felix. I saw you play chess. What got you into it?",
+   "I like games where patience wins. I also bake, mostly bread. Do you run the trails often?",
+   "Patience is underrated. I throw one bowl every Sunday and only keep the lopsided ones. Do you open up quickly with new people, or does it take time?",
+   "Slowly, honestly. I'm quiet at first and ask the questions later. How about you?",
+   "A little slow too. I listen for a living, so I'm good at the first part. My weeks are steady, about 42 hours.",
+   "That's a nice way to put it. Mine are about 45 hours, also steady. What matters most to you in a relationship?",
+   "Kindness and honesty, and growing together. What matters most to you?",
+   "Kindness, stability, and curiosity. It's nice that we both started with kindness.",
+   "Would you like to get coffee at Quiet Corner Coffee, Thursday at 6:30? Something short and easy.",
+   "I'd like that. Let me check my week and I'll get back to you."
+  ]
+ },
+ {
+  "id": "d17",
+  "a": "tr_felix",
+  "b": "tr_iris",
+  "messages": [
+   "Hi Iris. I saw you're into live music. What kind of shows do you go to?",
+   "Local bands, mostly small rooms! I also thrift a lot, it's my weekend sport. Do you have a favorite history podcast?",
+   "Small rooms sound fun. I bake the same rye loaf every week and write down what changed. Do you open up fast with new people, or take a while?",
+   "Ooh, that one I'd rather talk about in person! How about you?",
+   "I take a while. Quiet at first, questions later. My weeks are steady, about 45 hours.",
+   "Questions later is fair! I'm around 38 hours, pretty steady. What matters most to you in a relationship?",
+   "Kindness, stability, and curiosity. What matters most to you?",
+   "Adventure, humor, independence! And honestly I'm more see-where-it-goes, which sounds different from you.",
+   "Thank you for saying that. I've enjoyed this. I think what we're each hoping for is worth a real conversation before we make plans.",
+   "Totally fair, I like that you said it! This was fun."
+  ]
+ },
+ {
+  "id": "d18",
+  "a": "tr_nadia",
+  "b": "tr_felix",
+  "messages": [
+   "Hi Felix! Chess on your profile! Do you play for fun or are you secretly very competitive?",
+   "For fun, mostly, though I do like to win slowly. I also bake bread. Do you dance salsa a lot?",
+   "Salsa whenever I can! I say yes to the plan and figure out the rest later. Do you open up fast with new people, or take a while?",
+   "It takes me a while, honestly. I need a few conversations first. How about you?",
+   "Pretty fast! I'm an open book with new people. My weeks are steady, about 38 hours.",
+   "That's the opposite of me, which is interesting. I'm about 45 hours a week. What matters most to you in a relationship?",
+   "Ooh, that's one I'd rather talk about in person! What matters most to you?",
+   "Kindness, stability, and curiosity. And we open up at pretty different speeds, I think.",
+   "I've liked this a lot! Honestly, how fast we each open up feels worth a real talk before we make any plans.",
+   "I think so too. Thank you for being so easy to talk to."
+  ]
+ },
+ {
+  "id": "d19",
+  "a": "tr_felix",
+  "b": "tr_noor",
+  "messages": [
+   "Hi Noor. I saw you run. Do you have a favorite route?",
+   "Anything with a good loop! I also plan my weekends around new places to eat, especially spicy ones. What do you bake?",
+   "Spicy food is brave. I bake the same rye loaf every week and write down what changed. Do you open up quickly with new people, or take time?",
+   "Pretty quickly, honestly. I like getting to know people. How about you?",
+   "I take my time. I'm quiet at first, then curious. My weeks are about 45 hours, fairly steady.",
+   "Curious later is good! Mine are busy, about 52 hours. What matters most to you in a relationship?",
+   "Kindness, stability, and curiosity. What matters most to you?",
+   "I'd rather talk about that one in person! I do think we open up at different speeds, though.",
+   "Thank you for saying that. I've enjoyed this, and I think how fast we each open up is worth a real conversation before any plans.",
+   "That's fair, and I'm glad you said it! This was really nice."
+  ]
+ },
+ {
+  "id": "d20",
+  "a": "tr_ruby",
+  "b": "tr_felix",
+  "messages": [
+   "Hi Felix! Chess! Are you the kind of player who thinks ten moves ahead?",
+   "Maybe three, on a good day. I also bake, which is more forgiving. What do you photograph?",
+   "Three is plenty! I shoot events, and I take one photo of every sunset I see, no exceptions. Do you open up fast with new people?",
+   "Slowly. I need a few conversations before I really open up. You?",
+   "Right away, I'm an open book! My weeks are about 30 hours, so lots of room for road trips.",
+   "That sounds freeing. I'm at about 45 hours, quite steady. What matters most to you in a relationship?",
+   "Adventure, humor, and some ambition! What about you?",
+   "Kindness, stability, and curiosity. We open up at really different speeds, though.",
+   "This was fun! Honestly, how fast we each open up feels worth a real talk before we plan anything.",
+   "That's fair, and kind of you to say. I enjoyed this."
+  ]
+ },
+ {
+  "id": "d21",
+  "a": "tr_felix",
+  "b": "tr_wren",
+  "messages": [
+   "Hi Wren. I saw you bake too. What do you make most?",
+   "Bread, way too much of it. I also kayak when I can. Do you listen to history podcasts while you bake?",
+   "Sometimes, yes. I bake the same rye loaf every week and write down what changed. Do you open up fast with new people, or take a while?",
+   "Somewhere in between. Board game nights speed it up. You?",
+   "Slowly, I'm afraid. My weeks are steady, about 45 hours, mostly numbers.",
+   "Numbers all week, bread on the side. I like that. I'm around 44 hours, with some night shifts. What matters most to you in a relationship?",
+   "Kindness, stability, and curiosity. And you?",
+   "Kindness, family, humor. And we're a bit far apart, so meeting in the middle makes sense.",
+   "That makes sense. Would you like to browse City Art Museum together, Thursday at 6:30?",
+   "That sounds nice! Let me check my week and get back to you."
+  ]
+ },
+ {
+  "id": "d22",
+  "a": "tr_jonah",
+  "b": "tr_hana",
+  "messages": [
+   "hi hana. saw pottery on your profile. what do you make",
+   "Bowls, mostly, and I keep the lopsided ones. I also run trails when I can. Do you cook much?",
+   "lopsided is better. i fix old radios and give them away once they work. you open up fast or take a while",
+   "A bit slowly. I'm a listener first. And you?",
+   "slow too. about 50 hours a week, so weekends are for sailing",
+   "That sounds like a good reset. I work about 42 hours, steady. What matters most to you in a relationship?",
+   "loyalty. growing together. humor. you",
+   "Kindness and honesty, and growing together too. I like that humor made your list.",
+   "coffee at paper lantern tea house, thursday 6:30? short and easy",
+   "That sounds nice. Let me look at my week first."
+  ]
+ }
+]

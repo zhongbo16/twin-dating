@@ -1,0 +1,21 @@
+.env
+.venv/
+__pycache__/
+*.log
+# model weights (regenerate with train/finetune.sh + train/export.sh)
+train/out/
+# generated from the humanized batches by train/build_dataset.py; the batches themselves are kept
+train/data/*.jsonl
+train/data/v1/train.jsonl
+train/data/v1/valid.jsonl
+# Llama drafts can't be regenerated exactly (sampling), and they are the 'before' of the humanizer logs
+!train/data/drafts*.jsonl
+!train/data/v1/drafts.jsonl
+# Ollama binary (download separately) and local demo state
+tools/ollama/
+app/data/
+# personal Claude Code settings (project-wide ones live in .claude/settings.json)
+.claude/settings.local.json
+
+# verification runs (evidence lives in .verify/<run>/artifacts)
+.verify/

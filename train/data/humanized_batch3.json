@@ -1,0 +1,206 @@
+[
+ {
+  "id": "c16",
+  "a": "tr_kenji",
+  "b": "tr_wren",
+  "messages": [
+   "hi wren. kayaking looks peaceful. is it, or is that a lie",
+   "Ha, it's peaceful until you tip over! I love it though. I bake a lot too, and I'm very competitive at board games. Do you fish from a boat or the shore?",
+   "shore, mostly. less tipping. when i'm not out there i build birdhouses for the neighbors. do you open up fast with new people",
+   "Somewhere in the middle. I'm chatty right away, but the real stuff comes slower. How about you?",
+   "slow. i warm up eventually. my week's steady, about 40 hours",
+   "Eventually is fine by me! I'm around 44 hours, with some night shifts. What do you value most in a relationship?",
+   "family, loyalty, kindness. you",
+   "Kindness, family, and a sense of humor. We don't share many hobbies, but I'd love to see one of those birdhouses.",
+   "you can see one. coffee at paper lantern tea house first? thursday at 6:30",
+   "That sounds nice! Let me look at my week. Fair warning, bread may be involved."
+  ]
+ },
+ {
+  "id": "c17",
+  "a": "tr_wren",
+  "b": "tr_kenji",
+  "messages": [
+   "Hi Kenji! Camping caught my eye. What's the best part for you, the quiet or the campfire food?",
+   "the quiet. food's a close second. you kayak?",
+   "I do! And on night-shift weeks I bake way too much bread and leave loaves for my neighbors. Do you tend to open up quickly with people?",
+   "no. takes me a while. you",
+   "I'm in the middle. Friendly fast, personal stuff slower. My week's about 44 hours of nursing.",
+   "that's a lot of looking after people. i'm around 40. what matters most to you in someone",
+   "Kindness, family, and someone who laughs easily. What about you?",
+   "family and loyalty. kindness. we don't overlap much on hobbies, but i'd try board games",
+   "Careful, I'm very competitive. How about coffee at Paper Lantern Tea House, Thursday at 6:30?",
+   "i'll risk it. let me check my week"
+  ]
+ },
+ {
+  "id": "c18",
+  "a": "tr_kenji",
+  "b": "tr_wren",
+  "messages": [
+   "hi wren. how'd you get into kayaking",
+   "I just love being on the water! Long enough to only tip over sometimes. Also baking and board games. Are you more of a camping person?",
+   "camping, fishing, woodworking. i make birdhouses for the neighbors and won't take money. are you quick to open up",
+   "That's so sweet. I'm in between, chatty but careful. And you?",
+   "slow. i like to know someone first. my week's about 40 hours, nothing wild",
+   "Nothing wild sounds nice. Mine's around 44, plus night shifts sometimes. What's most important to you with a partner?",
+   "loyalty, family, kindness. you",
+   "Kindness and humor, and family matters a lot to me too. Our hobbies are pretty different, but I'd take you kayaking if you take me fishing.",
+   "fair. coffee at paper lantern tea house first, thursday at 6:30?",
+   "That sounds really nice. Let me check my week and I'll get back to you!"
+  ]
+ },
+ {
+  "id": "c19",
+  "a": "tr_lucia",
+  "b": "tr_nadia",
+  "messages": [
+   "Hi Nadia. I saw that you dance salsa. I've always admired people who can. What do you love about it?",
+   "I just love how it feels! Karaoke and street food are up there too. Do you write poetry, or mostly read it?",
+   "Mostly read it, and translate it in my head. I translate song lyrics for fun and argue with myself about word choice. Do you open up quickly with new people?",
+   "Pretty quickly, yes! I'm an open book. What about you?",
+   "Slowly, I'm afraid. I need time before I really open up. My week has its own rhythm, I'd rather tell you about it in person.",
+   "That's totally fine! My week's easy, around 38 hours. What matters most to you in a relationship?",
+   "Honesty, stability, and family. What matters most to you?",
+   "I'd rather get into mine in person, honestly! I know I open up way faster than you, so I'll try not to rush you.",
+   "Thank you, that's kind. I've enjoyed this. I think how fast we each open up is worth a real conversation before we make plans.",
+   "That's fair, and I really like that you said it! This was really nice."
+  ]
+ },
+ {
+  "id": "c20",
+  "a": "tr_nadia",
+  "b": "tr_lucia",
+  "messages": [
+   "Hi Lucia! Poetry! Do you write it or read it?",
+   "Both, a little. I'm a translator, so words follow me home. I also love swimming. Do you really go to karaoke?",
+   "Every chance I get! I also love salsa and street food. Are you quick to open up, or more slow and steady?",
+   "Slow and steady, definitely. Slow to open up, worth the wait, I hope. And you?",
+   "I'm the opposite, super open from the start! My week's pretty relaxed, about 38 hours.",
+   "Relaxed sounds lovely. My schedule moves around a bit. What do you value most with someone?",
+   "Hmm, that's one I'd rather talk about in person! What's on yours?",
+   "Honesty, stability, and family. And you open up much faster than I do, so I might need a little patience.",
+   "I can do patient! I've liked this a lot. Honestly, how fast we each open up feels worth a real talk before we plan anything.",
+   "I agree, and I appreciate you saying it so kindly. This was a good conversation."
+  ]
+ },
+ {
+  "id": "c21",
+  "a": "tr_lucia",
+  "b": "tr_nadia",
+  "messages": [
+   "Hi Nadia. Salsa seems like such a joyful thing. What do you love about it?",
+   "The energy! Everyone's just having fun. I'm into karaoke and street food too. Do you swim a lot?",
+   "Most weeks, yes. I also translate song lyrics for fun, and I argue with myself about every word. Are you someone who opens up quickly?",
+   "Very quickly! Ask me anything. How about you?",
+   "Slowly. It takes me a while to feel at ease. My weeks vary, so I keep my evenings quiet when I can.",
+   "Quiet evenings sound nice! Mine are usually salsa or karaoke, around a 38 hour week. What's important to you in a partner?",
+   "Honesty most of all, then stability and family. And for you?",
+   "Mine's more of an in-person conversation! But I know I open up faster than you, and I'm happy to go at your pace.",
+   "Thank you for saying that. I've enjoyed this. How fast we each open up feels worth talking about properly before any plans.",
+   "Agreed! Honest is good. This was really nice!"
+  ]
+ },
+ {
+  "id": "c22",
+  "a": "tr_mateo",
+  "b": "tr_nadia",
+  "messages": [
+   "hi nadia. salsa, respect. how'd you get into it",
+   "I just love the energy! Karaoke too, and street food anywhere. Are you really a chef?",
+   "sous chef, yes. i keep a notebook of every dish that went wrong and why. it's long. are you quick to open up",
+   "Super quick! What you see is what you get. You?",
+   "slow. quiet in the kitchen, louder about food. my week's around 48 hours",
+   "48 sounds intense! I'm at about 38. What do you care about most in a relationship?",
+   "loyalty, humor, family. you",
+   "That one's better in person, honestly! And I'm more see-where-it-goes than long-term right now, just so you know.",
+   "good to know. no pressure here. coffee at quiet corner coffee, thursday at 6:30?",
+   "Sounds great! Let me check my week. I'd love to talk about what we're each hoping for in person ☕"
+  ]
+ },
+ {
+  "id": "c23",
+  "a": "tr_nadia",
+  "b": "tr_mateo",
+  "messages": [
+   "Hi Mateo! Farmers markets! What do you always end up buying?",
+   "anything in season. as a sous chef i'm biased. you're into street food?",
+   "Obsessed! Street food, salsa, karaoke, that's my happy list. Are you someone who opens up fast?",
+   "no, i'm slow. you?",
+   "Fast! I'm pretty open from the start. Work is chill, around 38 hours.",
+   "chill sounds nice. mine's about 48, mostly in a hot kitchen. what matters most to you in someone",
+   "Ooh, I'd rather answer that one in person! What about you?",
+   "loyalty, humor, family. i'm looking for something long-term, figured i'd say it early",
+   "I like that you said it! I'm more see-where-it-goes, but I'd love to meet. Coffee at Quiet Corner Coffee, Thursday at 6:30?",
+   "sure, maybe. let me check my week. what we're each hoping for is a better talk in person"
+  ]
+ },
+ {
+  "id": "c24",
+  "a": "tr_mateo",
+  "b": "tr_nadia",
+  "messages": [
+   "hi nadia. is salsa as hard as it looks",
+   "Harder at first, then it's the best! Karaoke is my other love. What records are you into?",
+   "a bit of everything. i also keep a notebook of every dish that went wrong, for science. quick to open up, or no",
+   "Yes, very quick! I'm an open book. You?",
+   "closed book, at first. it opens. my week is about 48 hours",
+   "I like that! Mine is around 38 hours. What's most important to you in a relationship?",
+   "loyalty and humor. family. you",
+   "I'd rather talk about that in person! And to be upfront, I'm more see-where-it-goes than long-term.",
+   "appreciate that. let's just get coffee and see. quiet corner coffee, thursday at 6:30?",
+   "That could be fun! Let me look at my week. And I'd like to talk about what we're each hoping for in person!"
+  ]
+ },
+ {
+  "id": "c25",
+  "a": "tr_mateo",
+  "b": "tr_ruby",
+  "messages": [
+   "hi ruby. festivals, huh. i'd spend the whole time at the food trucks. what's your favorite part",
+   "The crowd energy!! And the sunsets, I take a photo of every single one. Do you cook for fun or just for work?",
+   "both. i also keep a notebook of every dish that went wrong and why. are you quick to open up",
+   "Instantly! I'm open right away. What about you?",
+   "slow. it takes me a while. my week's about 48 hours in the kitchen",
+   "That's a lot! I'm at like 30 hours, lots of events. What do you care about most in a partner?",
+   "loyalty, humor, family. you",
+   "Adventure, humor, and some ambition! And I know I open up way faster than you, so I'll try to slow down a bit 😅",
+   "appreciated. i liked this. how fast we each open up seems worth a real talk before we plan anything",
+   "Totally fair! I'm glad you said it. This was fun!"
+  ]
+ },
+ {
+  "id": "c26",
+  "a": "tr_ruby",
+  "b": "tr_mateo",
+  "messages": [
+   "Hi Mateo!! Farmers markets! Are you a samples person or a full-meal person?",
+   "full meal. i'm a sous chef, i can't help it. you like comedy shows?",
+   "So much! Also road trips, and I take a photo of every sunset I see. Are you quick to open up with people?",
+   "no. quiet in the kitchen, louder about food. slow otherwise. you",
+   "I'm the opposite, open right away! My week's pretty light, around 30 hours.",
+   "light sounds nice. mine's about 48. what matters most to you with someone",
+   "Adventure and humor! And a little ambition. You?",
+   "loyalty, humor, family. you open up a lot faster than i do, so be patient with me",
+   "I can be patient! This was fun. Honestly, how fast we each open up feels worth a real talk before we make plans.",
+   "fair. good to say it out loud. this was nice"
+  ]
+ },
+ {
+  "id": "c27",
+  "a": "tr_mateo",
+  "b": "tr_ruby",
+  "messages": [
+   "hi ruby. what makes a festival good for you",
+   "Good music, good people, and catching the sunset there! I'm also all about road trips. Do you play those records out loud or just collect them?",
+   "loud, at home. and i cook. i keep a notebook of every dish that went wrong. are you quick to open up",
+   "Super quick, yes! What about you?",
+   "slow. i need time. my week is around 48 hours",
+   "Wow, that's a lot of kitchen! I'm around 30 hours. What do you look for in a relationship?",
+   "loyalty, humor, family. what about you",
+   "Adventure and humor, and ambition too! I know I open up much faster, so tell me if I'm too much 😄",
+   "you're not. i liked this. but how fast we each open up is worth a real talk before any plans",
+   "That's fair, and I like that you said it! This was really fun 😄"
+  ]
+ }
+]
