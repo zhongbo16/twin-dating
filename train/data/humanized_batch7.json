@@ -6,14 +6,14 @@
   "messages": [
    "Hey Jonah! Sailing on your profile! Have you been out on the water lately?",
    "not as much as i'd like. been cooking a lot instead. how's grad school",
-   "Busy but fun! Cooking is a good trade. I've seen the same local band play eleven times, no regrets. Do you open up fast with new people, or take a while?",
+   "Busy but fun! Cooking is a good trade. I've seen the same local band play eleven times, no regrets. Are you an open book with new people, or more of a slow reveal?",
    "a while. i'm slow at first. you",
    "That one I'd rather talk about in person! My weeks are steady, about 38 hours, plus lots of bike rides.",
-   "bike rides sound good. mine's about 50, busy. what matters most to you in a relationship",
+   "bike rides sound good. mine's about 50, busy. what do you need from someone",
    "Adventure, humor, and room to be independent! You?",
    "loyalty, growth, humor. and i respect the independence part",
    "Want to browse City Art Museum together, Thursday at 6:30? Super chill.",
-   "sounds nice. let me check my week"
+   "sounds nice. depends on the week"
   ]
  },
  {
@@ -24,13 +24,13 @@
    "Hi Iris. I saw live music on your profile. What kind of shows do you like?",
    "Small local shows, the louder the better! I also love thrift shopping. Do you have a favorite museum?",
    "I like a quiet museum on a weekday. I translate song lyrics for fun and argue with myself about word choice. Do you open up quickly with new people, or slowly?",
-   "Ha, I'd rather talk about that one in person! What about you?",
+   "Ha, I'd rather talk about that one in person! Your turn though.",
    "Slowly, honestly. My weeks are fairly steady, and I like quiet evenings.",
-   "Quiet evenings sound nice! I'm about 38 hours, with bike rides on the side. What matters most to you in a relationship?",
-   "Honesty, stability, and family. What matters most to you?",
+   "Quiet evenings sound nice! I'm about 38 hours, with bike rides on the side. Real question: what makes someone your person?",
+   "Honesty, stability, and family. What matters to you?",
    "Adventure, humor, independence! And I'm more see-where-it-goes, which I think is different from you.",
    "Thank you for being honest. I've enjoyed this, and what we're each hoping for feels worth a real conversation before we make plans.",
-   "Totally agree! I'm glad you said it. This was fun."
+   "Totally agree! I'm glad you said it. Had fun with this."
   ]
  },
  {
@@ -43,9 +43,9 @@
    "Local bands, mostly! I've seen the same one play eleven times. Do you open up fast with new people, or take your time?",
    "slow, mostly. you",
    "I'd rather talk about that one in person! My weeks are steady, around 38 hours, with cycling to unwind.",
-   "cycling's a good reset. i'm about 48 hours in the kitchen. what matters most to you in a relationship",
-   "Humor, adventure, and independence! What about you?",
-   "loyalty, humor, family. i want something long term though, which might not be what you're after",
+   "cycling's a good reset. i'm about 48 hours in the kitchen. what's at the top of your list",
+   "Humor, adventure, and independence! Same question back!",
+   "family and loyalty, mostly. and humor. i want something long term though, which might not be what you're after",
    "I've really liked this! Honestly, what we're each hoping for feels worth a real talk before we make plans.",
    "agreed. good to say it early. this was nice"
   ]
@@ -57,11 +57,11 @@
   "messages": [
    "Hi Iris! Live music on your profile! Big concerts or tiny shows?",
    "Tiny shows, always. I also thrift way too much. Is karaoke a weekly thing for you?",
-   "Basically weekly, yes! I say yes to the plan and figure out the rest later. Do you open up fast with new people, or take a while?",
+   "Basically weekly, yes! I say yes to the plan and figure out the rest later. How fast do you warm up to new people?",
    "Honestly, that's one for in person. You?",
    "Pretty fast! Open book over here. My weeks are steady, about 38 hours, so evenings are for salsa.",
-   "Same, around 38 for me too. Evenings are for bike rides here. What matters most to you in a relationship?",
-   "Ooh, I'd rather save that one for in person! What about you?",
+   "Same, around 38 for me too. Evenings are for bike rides here. Okay, big question: what matters most to you in a partner?",
+   "Ooh, I'd rather save that one for in person! You go first?",
    "Adventure, humor, independence. We don't share many hobbies, which could be fun to swap.",
    "Love that! Coffee at Campus Jazz Cafe, Thursday at 6:30? No agenda.",
    "That could be fun! Let me check my week first."
@@ -77,7 +77,7 @@
    "Mostly jackets and old records! I've seen the same local band play eleven times. Do you open up fast with new people, or take your time?",
    "slow. very slow. you",
    "That one I'd rather talk about in person! My weeks are steady, about 38 hours between classes and work.",
-   "fair. my weeks are mostly animals and plants. what matters most to you in a relationship",
+   "fair. my weeks are mostly animals and plants. what matters to you in a person",
    "Humor, adventure, and independence! You?",
    "kindness, honesty, family. and i'm looking for long term, which might not match yours",
    "Glad you said it! I've liked this. Honestly, what we're each hoping for feels worth a real talk before any plans.",
@@ -92,13 +92,13 @@
    "Hi Iris! Cycling on your profile, same here. Do you have a favorite ride?",
    "Anything with a good coffee stop! I also go to a lot of live shows. Do you listen to jazz live or at home?",
    "Both, when I can. I also know the history of every bridge downtown and will tell you about it. Do you open up quickly with new people, or take a while?",
-   "Ha, that's one I'd rather talk about in person! How about you?",
+   "Ha, that's one for when we meet! How fast are you?",
    "In between for me. My weeks are busy, about 55 hours, so Sunday rides keep me sane.",
-   "Sunday rides are the best! Mine's about 38 hours, pretty steady. What matters most to you in a relationship?",
-   "Curiosity, stability, and honesty. What about you?",
+   "Sunday rides are the best! Mine's about 38 hours, pretty steady. Big question time! What do you look for in someone?",
+   "Curiosity, stability, and honesty. Old maps taught me the first one. What about for you?",
    "Adventure, humor, independence! Our weeks look really different though.",
    "I've enjoyed this. Honestly, how different our weeks are feels worth a real conversation before we make plans.",
-   "Yeah, that's fair! I like that you said it. This was fun 🚴"
+   "Yeah, that's fair! I like that you said it. Fun chat 🚴"
   ]
  },
  {
@@ -111,7 +111,7 @@
    "loud is the right way. i fix old radios and give them away once they work. you open up fast with people or take a while",
    "Pretty fast! I'm an open book. You?",
    "slower. about 50 hours a week, so it takes me a bit",
-   "That's a lot of hours! Mine's about 38, pretty steady. What matters most to you in a relationship?",
+   "That's a lot of hours! Mine's about 38, pretty steady. What's your number one thing in a relationship?",
    "loyalty, growth, humor. you",
    "I'd rather talk about that one in person! We don't share many hobbies, but that could be fun.",
    "fair. browse city art museum together, thursday 6:30? no pressure",
@@ -125,14 +125,14 @@
   "messages": [
    "Hi Jonah! Saw sailing on your profile. Solo or with a crew?",
    "solo, mostly. quiet. i cook a lot too. what's the spiciest thing you've eaten",
-   "Ha, a lot. I plan my weekends around new places to eat, so the list is long. Do you open up fast with new people, or take a while?",
+   "Ha, a lot. I plan my weekends around new places to eat, so the list is long. How are you with someone new, slow to open up or quick?",
    "slow, honestly. you",
    "Pretty fast, I like meeting people. My weeks are busy, about 52 hours, so weekends matter.",
-   "same, about 50. busy. what matters most to you in a relationship",
-   "Honestly, I'd rather talk about that one in person. What matters most to you?",
+   "same, about 50. busy. what's your must-have in a person",
+   "Honestly, I'd rather talk about that one in person. What's on your list?",
    "loyalty, growth, humor. fair to save it for in person",
    "Want to get coffee at Paper Lantern Tea House, Saturday at 2:00? No rush.",
-   "maybe. let me check my week"
+   "maybe. depends how the week goes"
   ]
  },
  {
@@ -145,11 +145,11 @@
    "mixed results is honest. mostly pasta. i fix old radios and give them away once they work. you open up fast or slow",
    "in between. depends on the bug count. you",
    "slow. about 50 hours a week, so i don't rush things",
-   "makes sense. i'm at about 44, steady. what matters most to you in a relationship",
+   "makes sense. i'm at about 44, steady. what do you care about most with someone",
    "loyalty, growth, humor. you",
    "honesty, curiosity, independence. we're kind of far apart, so somewhere in between makes sense",
    "short walk at riverside walk, thursday 6:30? halfway-ish",
-   "could work. let me look at my week"
+   "could work. i'll see what thursday looks like"
   ]
  },
  {
@@ -162,7 +162,7 @@
    "a project boat sounds right. i hide handwritten recommendations inside used books at work. do you open up fast or take a while",
    "takes me a while. you",
    "same. slow. about 35 hours at the bookstore, quiet weeks",
-   "quiet sounds good. mine's about 50, busy. what matters most to you in a relationship",
+   "quiet sounds good. mine's about 50, busy. what makes someone right for you",
    "kindness, curiosity, honesty. yours",
    "loyalty, growth, humor. our weeks are pretty different though",
    "yeah. i liked this. how different our weeks are feels worth a real talk before any plans",

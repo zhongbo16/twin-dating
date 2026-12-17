@@ -51,6 +51,10 @@ Academic-humanizer's neutral, "we", no-humor voice is the wrong register here. I
    words, instead of mumbling something vague. Unshared or private work hours: keep the week general,
    never a number.
 10. **Nothing about looks or anything physical.**
+11. **No stock phrases.** Don't copy the turn goal's wording ("What matters most to you in a relationship"),
+    and vary the asks and endings ("What about you?", "Let me check my week") in each person's voice. No
+    sentence may appear more than 8 times across all chats; `build_dataset.py` refuses to build otherwise.
+    Warm texters stay warm in the values turns: a small personal detail beats a bare list.
 
 ## Before / after
 

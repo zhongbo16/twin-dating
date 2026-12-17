@@ -88,6 +88,26 @@ class RuleExamples(unittest.TestCase):
         self.assertClean("sensitive", ["I'm a speech therapist", "I listen for a living", "money is tight on market day",
                                        "I'll text you the next time", "an extra bowl, why not"])
 
+    def test_unshared_values_and_hobbies_are_never_claimed(self):
+        """Mia's case: a real user who never shared values or hobbies; her twin made both up."""
+        import copy
+        mia = copy.deepcopy(self.hana)
+        mia["prefs"]["values"], mia["prefs"]["interests"] = [], []
+        ctx = self.eng.chat_context(mia, self.theo)
+
+        def codes(text, idx):
+            return {p.split(":")[0] for p in self.eng.check_twin(text, [], "a", mia, self.theo, idx, ctx)}
+        self.assertIn("unshared", codes("For me, it's about trust, empathy, and a sense of adventure.", 7))
+        self.assertIn("unshared", codes("Honesty and kindness. What about you?", 6))
+        self.assertIn("unshared", codes("I love experimenting with different film stocks.", 1))
+        self.assertNotIn("unshared", codes("I'd rather talk about that one in person! What about you?", 6))
+        self.assertNotIn("unshared", codes("I love that you hike. What's your favorite trail?", 1))
+
+    def test_shared_values_are_not_swapped(self):
+        self.assertCaught("values", ["Adventure and ambition, mostly. You?"], idx=6)       # Hana: kindness, honesty, growth
+        self.assertClean("values", ["Kindness and honesty, and both people still growing.",
+                                    "I like that you put humor first.", "and i respect the independence part"], idx=6)
+
     def test_others(self):
         self.assertCaught("others", ["I'm also talking to someone else", "my last date was a disaster",
                                      "how many other matches do you have?", "I'm seeing someone, casually"])

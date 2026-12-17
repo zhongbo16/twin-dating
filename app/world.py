@@ -151,9 +151,32 @@ def _apply_skips(u):
     return u
 
 
+# Students for Echo (the CSC318 front end, UTSG students): same columns as BOT_ROWS. They live in University,
+# are tagged "campus", and are left out of the twin evaluation so its numbers stay comparable across runs.
+CAMPUS_ROWS = [
+    ("campus_noah", "Noah", 21, "man", ["woman"], "University", 2, 2, 12, ["climbing", "coffee", "indie films"], ["coffee", "walk"], "long_term", ["honesty", "kindness", "humor"], "warm", "3rd-year psychology student", "Keeps a ranked list of campus study spots by how many outlets they have.", "Library by day, climbing gym by night."),
+    ("campus_ella", "Ella", 20, "woman", ["man", "nonbinary"], "University", 3, 3, 8, ["baking", "board games", "reading"], ["coffee", "culture"], "see", ["kindness", "curiosity", "humor"], "thoughtful", "2nd-year English student", "Bakes for her floor during exam season and tapes a study tip to every batch.", "Will bring snacks to the study group."),
+    ("campus_omar", "Omar", 22, "man", ["man", "nonbinary"], "University", 3, 3, 15, ["running", "photography", "coffee"], ["walk", "coffee"], "long_term", ["growth", "honesty", "ambition"], "dry", "4th-year computer science student", "Photographs the same bench by the library every season and has four years of it.", "Early runs, late commits."),
+    ("campus_sofia", "Sofia", 21, "woman", ["woman", "nonbinary"], "University", 2, 2, 10, ["museums", "indie music", "thrifting"], ["culture", "coffee"], "long_term", ["honesty", "kindness", "independence"], "warm", "3rd-year art history student", "Thrifts one jacket a month and writes down where she thinks it has been.", "Galleries, record bins, second-hand everything."),
+    ("campus_jules", "Jules", 20, "nonbinary", ["woman", "man", "nonbinary"], "University", 3, 3, 6, ["yoga", "live music", "cooking"], ["food", "walk"], "friends_first", ["kindness", "growth", "curiosity"], "thoughtful", "2nd-year environmental science student", "Cooks one new dish from a different country every Sunday with their roommates.", "Slow mornings, loud concerts."),
+    ("campus_ben", "Ben", 23, "man", ["woman", "nonbinary"], "University", 4, 3, 20, ["video games", "board games", "hiking"], ["activity", "coffee"], "see", ["humor", "loyalty", "adventure"], "energetic", "engineering master's student", "Runs a board game night that has met every Friday for two years.", "Board games on Friday, trails on Sunday."),
+    ("campus_hana", "Hana", 22, "woman", ["man"], "University", 2, 3, 12, ["coffee", "reading", "photography"], ["coffee", "walk"], "long_term", ["honesty", "family", "kindness"], "warm", "4th-year life sciences student", "Shoots one roll of film a month and only develops it when it's full.", "Coffee in one hand, a novel in the other."),
+    ("campus_leila", "Leila", 19, "woman", ["woman", "nonbinary"], "University", 4, 4, 5, ["dancing", "cooking", "travel"], ["food", "activity"], "see", ["adventure", "humor", "curiosity"], "energetic", "1st-year commerce student", "Joined five clubs in her first week and is still going to four of them.", "Says yes to the club fair, and to most plans."),
+]
+SKIPPED.update({"campus_ella": ["work"], "campus_jules": ["work"]})
+
+
+def _campus(row):
+    u = _person(row[0], True, *row[1:], max_distance=4, age_span=(2, 4))
+    u["campus"] = True
+    return _apply_skips(u)
+
+
 def demo_bots():
-    """20 fictional demo people. Each one has a digital twin that chats for them."""
-    return {r[0]: _apply_skips(_person(r[0], True, *r[1:])) for r in BOT_ROWS}
+    """20 fictional demo people, plus 8 students for Echo. Each one has a digital twin that chats for them."""
+    people = {r[0]: _apply_skips(_person(r[0], True, *r[1:])) for r in BOT_ROWS}
+    people.update({r[0]: _campus(r) for r in CAMPUS_ROWS})
+    return people
 
 
 def demo_protagonist():

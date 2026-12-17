@@ -247,7 +247,8 @@ async function pageHome({ alive }) {
     if ((!t.run || t.run === 'error') && !t.paused && !started) { started = true; try { await api('/api/run', {}); } catch (e) { toast(e.message); } return load(); }
     const running = t.run === 'running';
     setPage(t.paused ? 'Matching is paused' : running ? `Your twin is having first chats (${Math.min(t.job.done + 1, t.job.total || 1)} of ${t.job.total || '…'})`
-      : t.cards.length ? `${t.cards.length} ${t.cards.length > 1 ? 'picks' : 'pick'} for today` : 'No strong fits today', running);
+      : t.cards.length ? `${t.cards.length} ${t.cards.length > 1 ? 'picks' : 'pick'} for today`
+      : (t.empty || {}).reason === 'met_everyone' ? 'Your twin has met everyone who fits' : 'No strong fits today', running);
     const L = t.live;
     const liveCard = L ? `<div class="card">
         <div class="flex"><div class="pair">${av({ color: t.me.color, name: t.me.name }, 32)}${av(L, 32)}</div>
@@ -261,9 +262,10 @@ async function pageHome({ alive }) {
           <div class="small muted">${esc(c.person.job || '')}${c.person.job ? ' · ' : ''}${c.person.distance < 0.5 ? 'your neighborhood' : esc(c.person.distance) + ' mi away'}</div></div>${pct(c.score)}</div>
         <div class="wrap" style="margin:12px 0">${c.why.map((w) => `<span class="sig plus">${esc(w)}</span>`).join('')}</div>
         ${c.point ? `<p class="small point">💬 ${esc(c.point)}</p>` : ''}
+        ${c.not_yet ? `<p class="small" style="color:#8A5300">Your twins said ${esc(c.topic || 'one difference')} is worth a real talk first.</p>` : ''}
         <p class="small">${typeIcon[c.meetup.type] || '☕️'} ${esc(c.meetup.activity)} at <b>${esc(c.meetup.venue)}</b> · ${esc(c.meetup.time)}</p>
         <div class="btn-row"><a class="btn secondary" href="#/twin/${c.talk}">Read their chat</a>
-          ${c.decision.state === 'undecided' ? `<a class="btn primary" href="#/meet/${c.talk}">Plan to meet</a>` : `<a class="btn primary" href="#/status/${c.talk}">${esc(label[c.decision.state])}</a>`}</div></div>`).join('');
+          ${c.decision.state === 'undecided' ? `<a class="btn primary" href="#/meet/${c.talk}">${c.not_yet ? 'Talk first' : 'Plan to meet'}</a>` : `<a class="btn primary" href="#/status/${c.talk}">${esc(label[c.decision.state])}</a>`}</div></div>`).join('');
     const Q = t.questions || [];
     const askCard = !running && Q.length ? `<div class="card"><b>Your twin couldn’t answer for you</b>
         <p class="small muted">Came up with ${esc(Q[0].with.join(' and '))}. Answer so your twin knows next time, or keep it for in person.</p>
@@ -271,7 +273,7 @@ async function pageHome({ alive }) {
           <div class="btn-row" style="margin-top:8px"><a class="btn small secondary" href="#/onboard/${q.key}">Answer</a><button class="btn small secondary" data-keep="${q.key}">Keep for in person</button></div></div>`).join('')}</div>` : '';
     render(`<h1>Today</h1><p class="sub">${esc(t.day)}</p>
       ${liveCard}
-      ${running ? '' : picks || `<div class="card center"><h2>No strong fits today</h2><p class="muted">Quality over quantity. Widening distance or age range can help.</p><a class="btn secondary" href="#/profile">Edit profile</a></div>`}
+      ${running ? '' : picks || emptyCard(t)}
       ${askCard}
       ${running ? '' : `<p class="small muted center" style="margin-top:16px">New picks tomorrow at 9 AM · ${t.stats.talked} first chats today · <a href="#/twins">see all</a></p>`}`);
     $$('[data-keep]').forEach((b) => (b.onclick = async () => {
@@ -281,6 +283,23 @@ async function pageHome({ alive }) {
     if (running) every(1500, load, alive); else stopTimer();
   };
   await load();
+}
+
+// Today with no picks: say the true reason, and what happens next.
+function emptyCard(t) {
+  const e = t.empty || {};
+  if (e.reason === 'met_everyone') {
+    return `<div class="card center"><h2>Your twin has met everyone who fits right now</h2>
+      <p class="muted">New people join over time, and your twin checks back in with earlier chats after a week${e.back_on ? ` (from ${esc(e.back_on)})` : ''}.</p>
+      <a class="btn secondary" href="#/twins">See your twin's chats</a></div>`;
+  }
+  if (e.reason === 'no_strong_fit') {
+    return `<div class="card center"><h2>No strong fits today</h2>
+      <p class="muted">Your twin had ${t.stats.talked} first ${t.stats.talked === 1 ? 'chat' : 'chats'}, but none felt right enough to suggest. Quality over quantity.</p>
+      <a class="btn secondary" href="#/twins">See today's chats</a></div>`;
+  }
+  return `<div class="card center"><h2>No one in range today</h2>
+    <p class="muted">Widening distance or age range can help.</p><a class="btn secondary" href="#/profile">Edit profile</a></div>`;
 }
 
 // ---------- Twins (all first chats) ----------
@@ -294,7 +313,8 @@ async function pageTwins({ alive }) {
     const { talks } = await api('/api/talks');
     if (!alive()) return;
     const live = talks.filter((t) => t.status === 'live');
-    const good = talks.filter((t) => t.fit);
+    const good = [], goodSeen = new Set();
+    for (const t of talks) if (t.fit && !goodSeen.has(t.pid)) { goodSeen.add(t.pid); good.push(t); } // a twin may check back in: one row per person
     const seen = new Set([...live, ...good].map((t) => t.pid)), rest = [];
     for (const t of talks) if (t.status !== 'live' && !t.fit && !seen.has(t.pid)) { seen.add(t.pid); rest.push(t); } // each person once, latest first
     setPage(live.length ? 'A first chat is live right now' : good.length ? `${good.length} good ${good.length > 1 ? 'fits' : 'fit'} so far` : 'Your twin is still looking', live.length > 0);

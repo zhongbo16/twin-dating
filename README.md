@@ -8,7 +8,10 @@
 ./start.sh
 ```
 
-然后打开 http://127.0.0.1:8765 ，点 **Try the demo as Alex**，就能直接看到分身们实时聊天。
+然后打开 http://127.0.0.1:8765 。
+
+- **界面是 Echo**（CSC318 小组项目 `~/Code/echo-csc318`，用 `tools/build_echo.sh` 构建）：注册、今天的匹配、聊天、约会规划、约会后反思都是 Echo 的设计，后面接这里的引擎。分身在后台先聊一轮，挑出每天 1–2 个人，卡片上分开写"根据双方资料"和"AI 写的"内容。
+- twin-dating 原来的界面在 http://127.0.0.1:8765/classic/ ，点 **Try the demo as Alex** 可以看分身实时聊天。
 
 - `start.sh` 会在需要时启动本地 Ollama（`tools/ollama/`），第一次运行会下载 `llama3.2:3b`（约 2 GB）。
 - 只依赖 macOS 自带的 Python 3。
@@ -71,34 +74,44 @@
 1. `curated.py`：20 个手写训练人设（v1 10 个 + v2 10 个），和评测用的 21 个 demo 人设不重叠；其中 8 个资料不完整，用来教模型"没分享过的就说想当面聊，工作时长不报数字"。
 2. `draft_local.py`：本地模型起草。v1 是 39 段（13 对 × 3）；`--v2` 起草所有包含 v2 人设的组合，每对 1 段，共 42 段，用的是 v2 的提示词（诚实的结尾、"想当面聊"）。
 3. humanizer 改写：规则见 `HUMANIZER.md`，由 academic-humanizer 改编为聊天场景（v2 新增隐私底线、不替本人答应、"先聊聊再说"、"想当面聊"、不评论外貌）。`save_humanized.py` 保存改写结果并从草稿自动补上发言人。v1 的 39 段按新规则用 `revise_v1.py` 改了 63 条（原文在 `data/v1/`）。改动报告在 `data/humanizer_log.md`（v1）和 `data/humanizer_log_v2.md`。
-4. `build_dataset.py`：每条改写后的消息都过运行时的同一个校验器，再切成训练样本（v2：81 段对话，730 条训练 / 80 条验证），每条样本的提示词和线上完全一致。
-5. `finetune.sh`：MLX LoRA，3 轮，取验证损失最低的检查点。v1 的权重保存在 `train/out/v1/`。
-6. `export.sh`：融合成 safetensors，交给 Ollama 导入并量化成 int4（MLX 自带的 GGUF 导出不支持 Llama 3 的分词器）。
+4. `revise_variety.py`：cleanlab 检查发现套话后改写的 158 条消息（出现最多的句子从 52 次降到 6 次）。
+5. `build_dataset.py`：每条改写后的消息都过运行时的同一个校验器，再切成训练样本（v2：81 段对话，730 条训练 / 80 条验证），每条样本的提示词和线上完全一致。同一句话最多出现 8 次；验证集是 3 个留出的人设，和训练集不能有近似重复。数据质量另用 `check_data_cleanlab.py` 检查。
+6. `finetune.sh`：MLX LoRA，每 25 步存一次检查点，取验证损失最低的那一个。v1 的权重保存在 `train/out/v1/`。
+7. `export.sh`：融合成 safetensors，交给 Ollama 导入并量化成 int4（MLX 自带的 GGUF 导出不支持 Llama 3 的分词器）。
 
 另有 `gen_data.py` + `kimi.py`：如果以后有 Kimi API key，可以用 Kimi 当老师批量生成数据。
 
 ## 评测（`eval/run_eval.py`）
 
 ```bash
-python3 eval/run_eval.py --tag tuned --twin-model llama3.2-twin
-python3 eval/run_eval.py --compare eval/reports/base.json eval/reports/tuned.json
+python3 eval/run_eval.py --tag base
+python3 eval/run_eval.py --tag tuned_v1 --twin-model llama3.2-twin
+python3 eval/run_eval.py --tag tuned_v2 --twin-model llama3.2-twin-v2
+python3 eval/run_eval.py --compare eval/reports/base.json eval/reports/tuned_v1.json eval/reports/tuned_v2.json
+python3 eval/run_eval.py --resummarize eval/reports/*.json   # 改了指标定义后，用已有对话重新打分，不调模型
 ```
 
-在 12 段对话、21 个从未参与训练的人设上（其中 5 个资料不完整，校验器含下面三条新规则）：
+在 12 段对话（120 条消息）、21 个从未参与训练的人设上（其中 5 个资料不完整），用现在的提示词和全部隐私规则（2026-11-26）：
 
-| 指标 | 原版 | 微调版 |
-|---|---|---|
-| 第一次生成就通过校验 | 92.5% | 95.8% |
-| 编造数字、地点或专有名词 | 5.8% | 1.7% |
-| 说错自己慢热程度 | 0.8% | 1.7% |
-| 说错自己想要的关系 | 0% | 0% |
-| 需要模板兜底 | 0% | 0.8% |
-| 话题按计划推进 | 100% | 88.9% |
-| 平均长度 | 33.2 词 | 17.6 词 |
-| 每条消息耗时 | 0.69 秒 | 0.55 秒 |
+| 指标 | 原版 3B | v1 微调 | v2 微调 |
+|---|---|---|---|
+| 第一次生成就通过校验 | 83.3% | 92.5% | **97.5%** |
+| 第一次生成触发硬性问题 | 12.5% | 7.5% | **2.5%** |
+| 编造数字、地点或专有名词 | 8.3% | 3.3% | **2.5%** |
+| 说错自己慢热程度 | 0.8% | 1.7% | **0%** |
+| 替本人答应见面 | 1.7% | 0% | 0% |
+| 隐私或外貌问题 | 0% | 0% | 0% |
+| 需要模板兜底 | 2.5% | 3.3% | **0.8%** |
+| 话题按计划推进 | 100% | 100% | 97.2% |
+| 没分享过的话题说"想当面聊" | 2/2 | 1/2 | 2/2 |
+| 没分享工作时长时不报数字 | 100% | 80% | 100% |
+| "先聊聊再说"的对话没有发出邀请 | 4/4 | 4/4 | 4/4 |
+| 平均长度 | 31.3 词 | 18.0 词 | 15.7 词 |
+| 每条消息耗时 | 0.77 秒 | 0.60 秒 | 0.53 秒 |
 
-资料变得不完整后，微调版在"话题推进"上掉到 88.9%：没回答过的话题，它会按训练学到的那样含糊带过，话题检测就认不出来。这一点还需要再查。
-之前的评测存放在 `eval/reports/before_new_rules/`（加规则之前）和 `eval/reports/before_partial_profiles/`（资料还完整的时候）。
+v2 第一次生成剩下的问题只有 3 条 `number`（编造数字）。"没分享过的话题"这一项只有 2 个样本，太少，不能下结论。
+话题检测（`TOPIC_RX`）放宽后，"in between"、"careful"、"steady"这类简短但切题的回答也算推进了话题，所以旧的 88.9% 是检测漏判，不是模型跑题。
+之前的评测存放在 `eval/reports/v1/`、`eval/reports/before_new_rules/` 和 `eval/reports/before_partial_profiles/`。
 
 校验器（`check_twin`）的规则（节选）：
 - **慢热程度**：分身说自己"开放得快"，资料却写的是慢热，或者反过来，算硬性错误，要求重写，重写还不对就换成模板句。没分享过节奏的人只能含糊回答。

@@ -110,6 +110,23 @@ class NoRejection(unittest.TestCase):
         self.assertNotIn("demo_alex", {eng.other_of(t, other) for t in later})
 
 
+class HonestPicks(unittest.TestCase):
+    def test_talk_first_chats_rank_last_and_cards_say_so(self):
+        eng, db = fresh()
+        run = run_day(eng, "demo_alex")
+        done = [db["talks"][t] for t in run["talks"] if db["talks"][t]["status"] == "done"]
+        self.assertTrue(all("not_yet" in t for t in done))
+        picks = [db["talks"][t] for t in run["suggested"]]
+        flags = [bool(t["not_yet"]) for t in picks]
+        self.assertEqual(flags, sorted(flags))  # any "talk first" pick comes after every ordinary one
+        if any(t["not_yet"] for t in picks):
+            self.assertFalse([t for t in done if not t["not_yet"] and t["id"] not in run["suggested"]
+                              and t["score"]["total"] >= E.MIN_SCORE])
+        for card in eng.today_view("demo_alex")["cards"]:
+            self.assertIn("not_yet", card)
+            self.assertIn("topic", card)
+
+
 class YourData(unittest.TestCase):
     def setUp(self):
         self.eng, self.db = fresh()

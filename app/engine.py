@@ -20,7 +20,7 @@ from world import (
     color_for, demo_bots, demo_protagonist, distance,
 )
 
-DB_VERSION = 5
+DB_VERSION = 6  # 6: students for Echo (world.CAMPUS_ROWS), added by _upgrade's refresh of demo people
 NEUTRAL = 60          # score for an area one of the two people never answered: unknown, not good or bad
 MAX_TALKS = 3          # twin chats per user per day
 MIN_SCORE = 60         # below this, never suggest
@@ -51,7 +51,9 @@ ASK_KEYS = {"my_pace": "how fast you open up", "work": "what your weeks look lik
             "values": "what matters most to you", "goal": "what you're hoping for"}
 AREA_OF_KEY = {"my_pace": "pace", "work": "lifestyle", "values": "values", "goal": "goal"}
 REPORT_REASONS = {"uncomfortable": "Made me uncomfortable", "fake": "Seems fake",
-                  "personal": "Asked for money or personal details", "other": "Something else"}
+                  "personal": "Asked for money or personal details", "pressure": "Pressured me to meet or share",
+                  "other": "Something else"}
+REVISIT_DAYS = 7      # a twin checks back in with someone after this long, only if neither person ever decided
 NOT_YET_BELOW = GOOD_FIT  # below a good fit on paper, with a real difference: talk first
 
 # One first chat between two twins: (speaker 0 = you / 1 = them, topic scored after this message, goal)
@@ -919,7 +921,9 @@ class Engine:
         ans = set(u.get("onboarding", {}).get("answered", []))
         known = lambda k: "all" in ans or k in ans  # defaults are never presented as facts  # noqa: E731
         job = p.get("job") if sh.get("job", True) else None
-        lines = [f"You're {p['age']}" + (f", and you work as {'an' if job[0].lower() in 'aeiou' else 'a'} {job}." if job else ".")]
+        art = lambda w: "an" if w[0].lower() in "aeiou" else "a"  # noqa: E731
+        what = (f", and you're {art(job)} {job}." if job.lower().endswith("student") else f", and you work as {art(job)} {job}.") if job else "."
+        lines = [f"You're {p['age']}" + what]
         if p.get("job") and not job:
             lines.append("You'd rather not say what you do for work yet. If it comes up, keep it general.")
         if sh.get("pace") and known("my_pace"):
@@ -935,6 +939,10 @@ class Engine:
             lines.append("You keep your work schedule private. Don't state hours or a number; keep your week general.")
         if sh.get("interests") and p.get("interests"):
             lines.append(f"You love: {', '.join(p['interests'])}.")
+        elif p.get("interests"):
+            lines.append(f"You keep your hobbies private for now. {IN_PERSON}")
+        else:
+            lines.append(f"You haven't shared what you do for fun. Don't name a hobby. {IN_PERSON}")
         if sh.get("looking_for"):
             if p.get("values"):
                 lines.append(f"What matters most to you in a relationship: {', '.join(p['values'])}.")
@@ -1107,7 +1115,7 @@ class Engine:
                         del self.db["talks"][tid]
             runs[day] = {"status": "running", "started": now(), "talks": [], "suggested": []}
             self.s.save()
-        self.jobs[uid] = {"running": True, "text": "Your twin is looking for people who fit", "done": 0, "total": 0, "live": None}
+        self.jobs[uid] = {"running": True, "text": "Your twin is looking for people who fit", "done": 0, "total": 0, "live": None, "day": day}
         threading.Thread(target=self._run, args=(uid, day), daemon=True).start()
         return self.db["runs"][uid][day]
 
@@ -1118,13 +1126,21 @@ class Engine:
             with self.s.lock:
                 users = list(self.db["users"].values())
                 talks = list(self.db["talks"].values())
+            today = datetime.date.fromisoformat(day)
+
+            def keep_apart(t):  # a decision by either person (yes, no, chat) means this pair is never re-run
+                return (t["id"] in self.db["decisions"]
+                        or (today - datetime.date.fromisoformat(t["day"])).days < REVISIT_DAYS)
             seen_before = {self.other_of(t, uid) for t in talks
-                           if uid in (t["a"], t["b"]) and t["day"] != day and t["status"] != "passed"}
+                           if uid in (t["a"], t["b"]) and t["day"] != day and t["status"] != "passed" and keep_apart(t)}
             todays = {self.other_of(t, uid): t for t in talks if uid in (t["a"], t["b"]) and t["day"] == day}
-            cands, passed = [], []
+            cands, passed, met_recently = [], [], 0
             for o in users:
-                if (o["id"] == uid or not self.ready(o) or o["settings"].get("paused") or o["id"] in seen_before
-                        or self.blocked(uid, o["id"])):
+                if o["id"] == uid or not self.ready(o) or o["settings"].get("paused") or self.blocked(uid, o["id"]):
+                    continue
+                if o["id"] in seen_before:
+                    if self.hard_filter(me, o, distance(me["prefs"]["location"], o["prefs"]["location"])) is None:
+                        met_recently += 1
                     continue
                 d = distance(me["prefs"]["location"], o["prefs"]["location"])
                 reason = self.hard_filter(me, o, d)
@@ -1175,7 +1191,7 @@ class Engine:
             with self.s.lock:
                 done = [self.db["talks"][tid] for tid in self.db["runs"][uid][day]["talks"]
                         if self.db["talks"][tid]["status"] == "done"]
-                done.sort(key=lambda t: -t["score"]["total"])
+                done.sort(key=lambda t: (bool(t.get("not_yet")), -t["score"]["total"]))  # "talk first" chats only fill gaps
                 n = me["settings"].get("daily_count", 2)
                 picks = [t for t in done if t["score"]["total"] >= MIN_SCORE][:n]
                 for t in picks:
@@ -1183,6 +1199,7 @@ class Engine:
                         t["suggested_to"].append(uid)
                 run = self.db["runs"][uid][day]
                 run["suggested"] = [t["id"] for t in picks]
+                run["met_recently"] = met_recently
                 run["status"] = "done"
                 run["finished"] = now()
                 self.s.save()
@@ -1234,7 +1251,7 @@ class Engine:
         return {
             "d": d, "sub": sub, "sh": sh, "why": why, "diff": diff, "meet": meet,
             "meet_text": f"{meet['activity'].lower()} at {meet['venue']}, {meet['time']}",
-            "hook": (sh["interests"] or shown_interests or ["what they're into"])[0],
+            "hook": (sh["interests"] or shown_interests or [self._hook_fallback(o)])[0],
             "hint": (f"If it fits, lightly and honestly mention this difference: {diff[0].lower()}."
                      if diff else "Say what you like about their answer."),
             **self._ending(sub, diff, f"{meet['activity'].lower()} at {meet['venue']}, {meet['time']}"),
@@ -1256,6 +1273,12 @@ class Engine:
                          + " End on a nice note."}
 
     @staticmethod
+    def _hook_fallback(o):
+        """Something real to ask about when they shared no hobbies: their work if shown, else their week."""
+        job = o["prefs"].get("job") if o["agent"]["share"].get("job", True) else None
+        return f"their work as {'an' if job[0].lower() in 'aeiou' else 'a'} {job}" if job else "how their week is going"
+
+    @staticmethod
     def turn_goal(idx, ctx, ot):
         return CHAT_PLAN[idx][2].format(o=ot["prefs"]["name"], hook=ctx["hook"], hint=ctx["hint"], meet=ctx["meet_text"],
                                         invite=ctx["invite"], close=ctx["close"])
@@ -1263,6 +1286,7 @@ class Engine:
     def _talk(self, tid, me, o, job, i, n):
         t = self.db["talks"][tid]
         ctx = self.chat_context(me, o)
+        t["not_yet"], t["topic"] = ctx["not_yet"], ctx["topic"]
         sub, sh, d, meet, why, diff = ctx["sub"], ctx["sh"], ctx["d"], ctx["meet"], ctx["why"], ctx["diff"]
         people = [me, o]
         oname = o["prefs"]["name"]
@@ -1324,10 +1348,17 @@ class Engine:
         "looks": "it commented on looks or got physical (\"{d}\"); keep it about who they are",
         "sensitive": "it brought up {d}, which is too personal for a first chat; leave health, money and past relationships out",
         "others": "it mentioned other dates or matches (\"{d}\"); keep this chat about the two of you",
+        "unshared": "it claimed {d}, which you never shared; say you'd rather talk about that in person",
+        "values": "it named values that aren't yours ({d})",
     }
     # "name" is soft: it asks for one rewrite but never forces the template fallback.
     HARD = {"meta", "note", "third_person", "number", "place", "no_meet", "gender", "family", "pace", "goal",
-            "private", "promise", "looks", "sensitive", "others"}
+            "private", "promise", "looks", "sensitive", "others", "unshared", "values"}
+    # What someone values. Unshared values are never claimed; shared ones are never swapped for others.
+    VALUE_WORDS = ("honesty", "kindness", "humor", "loyalty", "family", "growth", "adventure", "stability", "curiosity",
+                   "ambition", "independence", "faith", "empathy", "compassion", "authenticity")  # not trust/respect: usually verbs
+    VALUE_TURNS = {6, 7}
+    HOBBY_CLAIM = r"\bi (?:love|enjoy|really like)\b|\bi'?m (?:really |super |big )?into\b|\bi'?ve been getting into\b|\bmy (?:hobby|hobbies|favou?rite (?:thing|hobby))\b"
     # Too personal for a first chat, said about yourself or asked of them: health, money, past relationships.
     SENSITIVE_RX = (
         (r"\b(?:my|your) (?:therapist|diagnosis|medication|meds|psychiatrist|anxiety|depression|adhd|ocd|illness|surgery)\b"
@@ -1535,6 +1566,20 @@ class Engine:
         m = re.search(self.OTHERS_RX, low.replace("’", "'"))
         if m:
             probs.append(f"others:{m.group(0)}")
+        # values and hobbies: only what the person actually shared
+        p, own_sh = sp["prefs"], sp["agent"]["share"]
+        shown_values = set(p.get("values") or []) if own_sh.get("looking_for") else set()
+        claims = self.claim_clauses(text)
+        said = {w for c in claims for w in self.VALUE_WORDS if re.search(rf"(?<!the )\b{w}\b", c)}  # "the independence part" is theirs
+        stated = idx in self.VALUE_TURNS or any(re.search(r"\b(?:i value|matters? most to me|important to me|for me)\b", c) for c in claims)
+        if said and stated:
+            if not shown_values:
+                probs.append("unshared:what matters most to you")
+            elif said - shown_values:
+                probs.append(f"values:yours are {', '.join(p['values'])}")
+        if not (own_sh.get("interests") and p.get("interests")) and any(
+                re.search(self.HOBBY_CLAIM, c) and re.search(self.FIRST_PERSON, c) for c in claims):
+            probs.append("unshared:what you do for fun")
         # describing yourself with a gendered word that doesn't match your profile ("I'm that kind of girl")
         self_desc = re.findall(r"\b(?:i'?m|i am)\s+(?:a|an|the|that|more of a|kind of a|such a)?\s*(?:\w+\s+){0,3}?(?:kind of |type of |sort of )?"
                                r"(girl|woman|lady|gal|guy|man|dude|boy|gentleman|enby)\b", low)
@@ -1723,7 +1768,40 @@ class Engine:
 
     # ------------------------------------------------------------ views
     def job(self, uid):
-        return self.jobs.get(uid) or {"running": False, "text": "", "done": 0, "total": 0, "live": None}
+        j = self.jobs.get(uid)
+        if not j or (not j.get("running") and j.get("day") != self.day()):  # yesterday's "had 2 first chats" is stale
+            return {"running": False, "text": "", "done": 0, "total": 0, "live": None}
+        return j
+
+    def _met_recently(self, uid, run):
+        """How many people who fit were left out of a run only because the twin had talked to them recently."""
+        me = self.user(uid)
+        day = next((d for d, r in self.db["runs"].get(uid, {}).items() if r is run), self.day())
+        today = datetime.date.fromisoformat(day)
+        recent = {self.other_of(t, uid) for t in self.db["talks"].values()
+                  if uid in (t["a"], t["b"]) and t["day"] != day and t["status"] != "passed"
+                  and (t["id"] in self.db["decisions"] or (today - datetime.date.fromisoformat(t["day"])).days < REVISIT_DAYS)}
+        return sum(1 for o in recent if o in self.db["users"] and self.hard_filter(
+            me, self.user(o), distance(me["prefs"]["location"], self.user(o)["prefs"]["location"])) is None)
+
+    def empty_reason(self, uid, run):
+        """Why Today has no picks, so the page says the true thing: met everyone who fits, nobody fit well, or
+        nobody in range. Also the first day an earlier, undecided chat partner can come back."""
+        if not run or run["status"] != "done" or run["suggested"]:
+            return None, None
+        done = [t for t in (self.db["talks"].get(x) for x in run["talks"]) if t and t["status"] == "done"]
+        if done:
+            return "no_strong_fit", None
+        met = run.get("met_recently")
+        if met is None:  # a run from before this field existed: work it out now
+            met = self._met_recently(uid, run)
+        if not met:
+            return "nobody_in_range", None
+        days = [datetime.date.fromisoformat(t["day"]) + datetime.timedelta(days=REVISIT_DAYS)
+                for t in self.db["talks"].values()
+                if uid in (t["a"], t["b"]) and t["status"] == "done" and t["id"] not in self.db["decisions"]]
+        back = min(days) if days else None
+        return "met_everyone", (back.strftime("%A, %b %-d") if back else None)
 
     def talk_view(self, uid, tid):
         t = self.db["talks"].get(tid)
@@ -1782,7 +1860,8 @@ class Engine:
                 v = self.talk_view(uid, tid)
                 cards.append({"talk": tid, "person": v["person"], "score": v["score"]["total"],
                               "why": v["score"]["why"], "meetup": v["meetup"], "decision": v["decision"],
-                              "point": self.first_point(v["points"]) if v["points"] else None})
+                              "point": self.first_point(v["points"]) if v["points"] else None,
+                              "not_yet": bool(self.db["talks"][tid].get("not_yet")), "topic": self.db["talks"][tid].get("topic")})
         talks = [self.db["talks"][x] for x in (run or {}).get("talks", [])]
         job = self.job(uid)
         live = None
@@ -1799,6 +1878,7 @@ class Engine:
             "daily_count": u["settings"].get("daily_count", 2), "run": run["status"] if run else None,
             "job": job, "live": live, "cards": cards, "me": {"name": u["prefs"].get("name"), "color": color_for(uid)},
             "questions": self.twin_questions(uid) if run and run["status"] == "done" else [],
+            "empty": dict(zip(("reason", "back_on"), self.empty_reason(uid, run))),
             "stats": {"talked": sum(1 for t in talks if t["status"] in ("done", "live")),
                       "passed": sum(1 for t in talks if t["status"] == "passed")},
         }

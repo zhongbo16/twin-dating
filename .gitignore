@@ -19,3 +19,4 @@ app/data/
 
 # verification runs (evidence lives in .verify/<run>/artifacts)
 .verify/
+.venv-tools/
